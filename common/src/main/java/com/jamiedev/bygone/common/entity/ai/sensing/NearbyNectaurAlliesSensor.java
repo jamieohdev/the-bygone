@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.common.entity.ai.sensing;
 
-import com.jamiedev.bygone.common.entity.NectaurEntity;
+import com.jamiedev.bygone.common.entity.animal.NectaurEntity;
 import com.jamiedev.bygone.core.registry.BGMemoryModuleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.Brain;

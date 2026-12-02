@@ -3,7 +3,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.WhisperModel;
-import com.jamiedev.bygone.common.entity.WhisperEntity;
+import com.jamiedev.bygone.common.entity.haunting.WhisperEntity;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

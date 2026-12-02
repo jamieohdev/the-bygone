@@ -1,8 +1,8 @@
 package com.jamiedev.bygone.client.models;
 
 import com.jamiedev.bygone.client.models.animations.MurklingAnimations;
-import com.jamiedev.bygone.common.entity.MurklingEntity;
-import com.jamiedev.bygone.common.entity.MurklingVariants;
+import com.jamiedev.bygone.common.entity.monster.MurklingEntity;
+import com.jamiedev.bygone.common.entity.monster.MurklingVariants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HierarchicalModel;

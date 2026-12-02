@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.core.mixin;
 
-import com.jamiedev.bygone.common.entity.HauntEntity;
+import com.jamiedev.bygone.common.entity.haunting.HauntEntity;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.animal.allay.Allay;

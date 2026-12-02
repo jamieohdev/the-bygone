@@ -3,7 +3,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.CopperbugModel;
-import com.jamiedev.bygone.common.entity.CopperbugEntity;
+import com.jamiedev.bygone.common.entity.animal.CopperbugEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

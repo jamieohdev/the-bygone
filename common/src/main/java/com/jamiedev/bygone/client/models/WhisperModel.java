@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.client.models;
 
 import com.jamiedev.bygone.client.renderer.SpectralRenderUtil;
-import com.jamiedev.bygone.common.entity.WhisperEntity;
+import com.jamiedev.bygone.common.entity.haunting.WhisperEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HierarchicalModel;

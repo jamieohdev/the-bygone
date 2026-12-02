@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.common.block;
 
-import com.jamiedev.bygone.common.entity.BigBeakEntity;
-import com.jamiedev.bygone.common.entity.BigBeakVariants;
+import com.jamiedev.bygone.common.entity.animal.BigBeakEntity;
+import com.jamiedev.bygone.common.entity.animal.BigBeakVariants;
 import com.jamiedev.bygone.core.registry.BGEntityTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;

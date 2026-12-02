@@ -2,7 +2,7 @@ package com.jamiedev.bygone.client.models;
 
 import com.jamiedev.bygone.client.models.animations.WraithAnimations;
 import com.jamiedev.bygone.client.renderer.SpectralRenderUtil;
-import com.jamiedev.bygone.common.entity.WraithEntity;
+import com.jamiedev.bygone.common.entity.haunting.WraithEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.animation.KeyframeAnimations;

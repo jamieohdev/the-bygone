@@ -2,7 +2,7 @@ package com.jamiedev.bygone.common.entity.ai;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import com.jamiedev.bygone.common.entity.GlareEntity;
+import com.jamiedev.bygone.common.entity.animal.GlareEntity;
 import com.jamiedev.bygone.core.registry.BGEntityTypes;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;

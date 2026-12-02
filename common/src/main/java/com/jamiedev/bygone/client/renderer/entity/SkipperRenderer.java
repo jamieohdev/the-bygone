@@ -4,7 +4,7 @@ import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.SkipperModel;
 import com.jamiedev.bygone.client.renderer.entity.layers.SkipperSaddleLayer;
-import com.jamiedev.bygone.common.entity.SkipperEntity;
+import com.jamiedev.bygone.common.entity.animal.SkipperEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

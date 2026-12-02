@@ -5,7 +5,7 @@ import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.AquifawnModel;
 import com.jamiedev.bygone.client.models.AquifawnModel;
 import com.jamiedev.bygone.client.models.BigBeakModel;
-import com.jamiedev.bygone.common.entity.AquifawnEntity;
+import com.jamiedev.bygone.common.entity.animal.AquifawnEntity;
 import net.minecraft.client.model.PigModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

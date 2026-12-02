@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.common.entity.ai.sensing;
 
 import com.google.common.collect.ImmutableSet;
-import com.jamiedev.bygone.common.entity.AmoebaEntity;
+import com.jamiedev.bygone.common.entity.animal.AmoebaEntity;
 import com.jamiedev.bygone.core.init.JamiesModTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.common.item;
 
-import com.jamiedev.bygone.common.entity.AquifawnEntity;
-import com.jamiedev.bygone.common.entity.SkipperEntity;
+import com.jamiedev.bygone.common.entity.animal.AquifawnEntity;
+import com.jamiedev.bygone.common.entity.animal.SkipperEntity;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;

@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.client.renderer.entity.layers;
 
 import com.jamiedev.bygone.client.models.ReaverModel;
-import com.jamiedev.bygone.common.entity.ReaverEntity;
+import com.jamiedev.bygone.common.entity.haunting.ReaverEntity;
 import com.jamiedev.bygone.core.registry.BGRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

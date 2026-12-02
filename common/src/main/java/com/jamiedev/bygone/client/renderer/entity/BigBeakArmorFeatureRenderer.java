@@ -2,7 +2,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.BigBeakModel;
-import com.jamiedev.bygone.common.entity.BigBeakEntity;
+import com.jamiedev.bygone.common.entity.animal.BigBeakEntity;
 import com.jamiedev.bygone.common.item.CustomAnimalArmorItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

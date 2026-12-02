@@ -4,7 +4,7 @@ import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.AmoebaModel;
 import com.jamiedev.bygone.client.renderer.entity.layers.AmoebaOuterLayer;
-import com.jamiedev.bygone.common.entity.AmoebaEntity;
+import com.jamiedev.bygone.common.entity.animal.AmoebaEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

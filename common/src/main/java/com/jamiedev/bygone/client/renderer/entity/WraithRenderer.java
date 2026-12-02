@@ -4,7 +4,7 @@ import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.WraithModel;
 import com.jamiedev.bygone.client.renderer.entity.layers.WraithEyesLayer;
-import com.jamiedev.bygone.common.entity.WraithEntity;
+import com.jamiedev.bygone.common.entity.haunting.WraithEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

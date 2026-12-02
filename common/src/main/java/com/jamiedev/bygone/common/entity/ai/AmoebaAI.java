@@ -3,7 +3,7 @@ package com.jamiedev.bygone.common.entity.ai;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
-import com.jamiedev.bygone.common.entity.AmoebaEntity;
+import com.jamiedev.bygone.common.entity.animal.AmoebaEntity;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.valueproviders.UniformInt;

@@ -2,6 +2,9 @@ package com.jamiedev.bygone.core.registry;
 
 import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.common.entity.*;
+import com.jamiedev.bygone.common.entity.animal.*;
+import com.jamiedev.bygone.common.entity.haunting.*;
+import com.jamiedev.bygone.common.entity.monster.*;
 import com.jamiedev.bygone.common.entity.projectile.*;
 import com.jamiedev.bygone.common.weather.weather_types.HauntingsCategoryHolder;
 

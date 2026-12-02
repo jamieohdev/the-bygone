@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.client.models;
 
-import com.jamiedev.bygone.common.entity.SkipperEntity;
+import com.jamiedev.bygone.common.entity.animal.SkipperEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;

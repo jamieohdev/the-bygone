@@ -3,7 +3,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.MournModel;
-import com.jamiedev.bygone.common.entity.MournEntity;
+import com.jamiedev.bygone.common.entity.haunting.MournEntity;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

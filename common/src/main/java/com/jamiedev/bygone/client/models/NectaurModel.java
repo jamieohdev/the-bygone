@@ -2,7 +2,7 @@ package com.jamiedev.bygone.client.models;
 
 import com.google.common.collect.ImmutableList;
 import com.jamiedev.bygone.client.models.animations.NectaurAnimations;
-import com.jamiedev.bygone.common.entity.NectaurEntity;
+import com.jamiedev.bygone.common.entity.animal.NectaurEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;

@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.common.worldgen.structure;
 
 import com.jamiedev.bygone.Bygone;
-import com.jamiedev.bygone.common.entity.AmoebaEntity;
+import com.jamiedev.bygone.common.entity.animal.AmoebaEntity;
 import com.jamiedev.bygone.core.registry.BGEntityTypes;
 import com.jamiedev.bygone.core.registry.BGStructures;
 import net.minecraft.Util;

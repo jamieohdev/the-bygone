@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.client.models;
 
 import com.jamiedev.bygone.client.models.animations.LithyAnimations;
-import com.jamiedev.bygone.common.entity.LithyEntity;
+import com.jamiedev.bygone.common.entity.monster.LithyEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HierarchicalModel;

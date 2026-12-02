@@ -2,7 +2,7 @@ package com.jamiedev.bygone.common.entity.ai;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import com.jamiedev.bygone.common.entity.NectaurEntity;
+import com.jamiedev.bygone.common.entity.animal.NectaurEntity;
 import com.jamiedev.bygone.common.entity.ai.behavior.*;
 import com.jamiedev.bygone.core.registry.BGEntityTypes;
 import com.jamiedev.bygone.core.registry.BGMemoryModuleTypes;

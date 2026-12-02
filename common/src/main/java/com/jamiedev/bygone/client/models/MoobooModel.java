@@ -2,7 +2,7 @@ package com.jamiedev.bygone.client.models;
 
 import com.jamiedev.bygone.client.models.animations.MoobooAnimations;
 import com.jamiedev.bygone.client.renderer.SpectralRenderUtil;
-import com.jamiedev.bygone.common.entity.MoobooEntity;
+import com.jamiedev.bygone.common.entity.animal.MoobooEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;

@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.core.mixin;
 
-import com.jamiedev.bygone.common.entity.PrimordialFishEntity;
+import com.jamiedev.bygone.common.entity.animal.PrimordialFishEntity;
 import com.jamiedev.bygone.core.registry.BGEntityTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;

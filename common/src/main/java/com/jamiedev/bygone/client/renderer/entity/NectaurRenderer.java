@@ -3,7 +3,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.NectaurModel;
-import com.jamiedev.bygone.common.entity.NectaurEntity;
+import com.jamiedev.bygone.common.entity.animal.NectaurEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

@@ -3,7 +3,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.HauntModel;
-import com.jamiedev.bygone.common.entity.HauntEntity;
+import com.jamiedev.bygone.common.entity.haunting.HauntEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;

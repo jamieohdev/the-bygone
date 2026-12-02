@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.common.entity.ai;
 
-import com.jamiedev.bygone.common.entity.GlareEntity;
+import com.jamiedev.bygone.common.entity.animal.GlareEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

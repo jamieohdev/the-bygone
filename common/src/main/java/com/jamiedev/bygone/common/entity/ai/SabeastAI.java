@@ -2,7 +2,7 @@ package com.jamiedev.bygone.common.entity.ai;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import com.jamiedev.bygone.common.entity.SabeastEntity;
+import com.jamiedev.bygone.common.entity.monster.SabeastEntity;
 import com.jamiedev.bygone.common.entity.ai.behavior.SabeastSetWalkTargetFromAttackTargetIfTargetOutOfReach;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;

@@ -2,7 +2,7 @@ package com.jamiedev.bygone.client.renderer.entity;
 
 import com.jamiedev.bygone.client.models.HauntingsMobModel;
 import com.jamiedev.bygone.client.renderer.effect.HauntingsEffectRenderer;
-import com.jamiedev.bygone.common.entity.HauntEntity;
+import com.jamiedev.bygone.common.entity.haunting.HauntEntity;
 import com.jamiedev.bygone.common.weather.weather_types.HauntingsEvent;
 import com.jamiedev.bygone.core.extension.LivingEntityExtension;
 import com.mojang.blaze3d.vertex.PoseStack;

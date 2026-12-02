@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.common.entity.ai.behavior;
 
-import com.jamiedev.bygone.common.entity.SabeastEntity;
+import com.jamiedev.bygone.common.entity.monster.SabeastEntity;
 import com.jamiedev.bygone.core.init.JamiesModTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.behavior.BehaviorControl;

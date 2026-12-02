@@ -4,7 +4,7 @@ import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.PrimordialFishModelA;
 import com.jamiedev.bygone.client.models.PrimordialFishModelB;
-import com.jamiedev.bygone.common.entity.PrimordialFishEntity;
+import com.jamiedev.bygone.common.entity.animal.PrimordialFishEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.ColorableHierarchicalModel;
 import net.minecraft.client.model.EntityModel;

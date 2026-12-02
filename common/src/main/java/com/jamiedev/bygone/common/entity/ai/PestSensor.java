@@ -3,7 +3,7 @@ package com.jamiedev.bygone.common.entity.ai;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
-import com.jamiedev.bygone.common.entity.PestEntity;
+import com.jamiedev.bygone.common.entity.animal.PestEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;

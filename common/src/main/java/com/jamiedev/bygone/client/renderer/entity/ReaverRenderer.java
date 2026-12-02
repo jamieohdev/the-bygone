@@ -4,7 +4,7 @@ import com.jamiedev.bygone.Bygone;
 import com.jamiedev.bygone.client.JamiesModModelLayers;
 import com.jamiedev.bygone.client.models.ReaverModel;
 import com.jamiedev.bygone.client.renderer.entity.layers.ReaverSpectralLayer;
-import com.jamiedev.bygone.common.entity.ReaverEntity;
+import com.jamiedev.bygone.common.entity.haunting.ReaverEntity;
 import com.jamiedev.bygone.core.registry.BGRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;

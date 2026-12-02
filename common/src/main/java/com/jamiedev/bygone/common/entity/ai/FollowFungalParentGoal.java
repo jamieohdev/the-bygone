@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.common.entity.ai;
 
-import com.jamiedev.bygone.common.entity.FungalParentEntity;
+import com.jamiedev.bygone.common.entity.monster.FungalParentEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import org.jetbrains.annotations.Nullable;
 

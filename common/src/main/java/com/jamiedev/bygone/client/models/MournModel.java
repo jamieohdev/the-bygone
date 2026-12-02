@@ -1,7 +1,7 @@
 package com.jamiedev.bygone.client.models;
 
 import com.jamiedev.bygone.client.renderer.SpectralRenderUtil;
-import com.jamiedev.bygone.common.entity.MournEntity;
+import com.jamiedev.bygone.common.entity.haunting.MournEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HierarchicalModel;

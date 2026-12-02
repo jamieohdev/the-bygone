@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.common.entity.ai.goal;
 
-import com.jamiedev.bygone.common.entity.AquifawnEntity;
+import com.jamiedev.bygone.common.entity.animal.AquifawnEntity;
 import com.mojang.datafixers.DataFixUtils;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.AbstractSchoolingFish;

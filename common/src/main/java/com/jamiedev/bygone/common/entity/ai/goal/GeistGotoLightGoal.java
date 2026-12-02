@@ -1,6 +1,6 @@
 package com.jamiedev.bygone.common.entity.ai.goal;
 
-import com.jamiedev.bygone.common.entity.GeistEntity;
+import com.jamiedev.bygone.common.entity.haunting.GeistEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
