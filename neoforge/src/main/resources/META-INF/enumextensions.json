@@ -5,7 +5,7 @@
       "name": "BYGONE_HEART_HAUNTED",
       "constructor": "(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;)V",
       "parameters": {
-        "class": "com/jamiedev/bygone/client/BGEnumClientExtensionsNeoForge",
+        "class": "com/juniperdev/bygone/client/BGEnumClientExtensionsNeoForge",
         "field": "BYGONE_HEART_HAUNTED"
       }
     },

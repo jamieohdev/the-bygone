@@ -3,9 +3,9 @@
   "id": "${modid}",
   "version": "${version}",
   "entrypoints": {
-    "main": [ "com.jamiedev.bygone.BygoneFabric" ],
-    "client": [ "com.jamiedev.bygone.client.BygoneClientFabric" ],
-    "fabric-datagen": [ "com.jamiedev.bygone.core.datagen.DataFabricGenerator" ]
+    "main": [ "com.juniperdev.bygone.BygoneFabric" ],
+    "client": [ "com.juniperdev.bygone.client.BygoneClientFabric" ],
+    "fabric-datagen": [ "com.juniperdev.bygone.core.datagen.DataFabricGenerator" ]
   },
   "mixins": [
     "${modid}.mixins.json",
