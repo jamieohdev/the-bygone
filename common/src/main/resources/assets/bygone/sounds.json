@@ -562,6 +562,14 @@
     ],
     "subtitle": "subtitles.entity.bigbeak.ambient"
   },
+  "entity.bigbeak.eat": {
+    "sounds": [
+      "bygone:entity/bigbeak/eat1",
+      "bygone:entity/bigbeak/eat2",
+      "bygone:entity/bigbeak/eat3"
+    ],
+    "subtitle": "subtitles.entity.bigbeak.eat"
+  },
   "entity.bigbeak.hurt": {
     "sounds": [
       "bygone:entity/bigbeak/hurt1",
@@ -1019,6 +1027,57 @@
       "bygone:entity/arcane_mechanism/open4"
     ],
     "subtitle": "subtitles.entity.arcane_mechanism.open"
+  },
+
+  "entity.arcane_mechanism.fail": {
+    "sounds": [
+      "bygone:entity/arcane_mechanism/fail1",
+      "bygone:entity/arcane_mechanism/fail2",
+      "bygone:entity/arcane_mechanism/fail3"
+    ],
+    "subtitle": "subtitles.entity.arcane_mechanism.fail"
+  },
+  "entity.arcane_mechanism.success": {
+    "sounds": [
+      "bygone:entity/arcane_mechanism/success1",
+      "bygone:entity/arcane_mechanism/success2",
+      "bygone:entity/arcane_mechanism/success3"
+    ],
+    "subtitle": "subtitles.entity.arcane_mechanism.success"
+  },
+
+  "entity.skipper.ambient": {
+    "sounds": [
+      "bygone:entity/skipper/idle1",
+      "bygone:entity/skipper/idle2",
+      "bygone:entity/skipper/idle3"
+    ],
+    "subtitle": "subtitles.entity.skipper.ambient"
+  },
+  "entity.skipper.hurt": {
+    "sounds": [
+      "bygone:entity/skipper/hit1",
+      "bygone:entity/skipper/hit2",
+      "bygone:entity/skipper/hit3"
+    ],
+    "subtitle": "subtitles.entity.skipper.hurt"
+  },
+  "entity.skipper.death": {
+    "sounds": [
+      "bygone:entity/skipper/death1",
+      "bygone:entity/skipper/death2",
+      "bygone:entity/skipper/death3"
+    ],
+    "subtitle": "subtitles.entity.skipper.death"
+  },
+
+  "entity.skipper.jump": {
+    "sounds": [
+      "bygone:entity/skipper/jump1",
+      "bygone:entity/skipper/jump2",
+      "bygone:entity/skipper/jump3"
+    ],
+    "subtitle": "subtitles.entity.skipper.jump"
   },
 
   "item.war_horn.use": {

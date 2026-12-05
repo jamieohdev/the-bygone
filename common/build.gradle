@@ -1,49 +1,53 @@
-plugins {
-    id 'multiloader-common'
-    id 'net.neoforged.moddev'
+import net.fabricmc.loom.task.AbstractRunTask
+
+plugins{
+    alias libs.plugins.fabric.loom
 }
 
-neoForge {
-    neoFormVersion = neo_form_version
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
-    }
+repositories{
+    maven{ url = 'https://api.modrinth.com/maven' }
+    maven{ url = 'https://maven.parchmentmc.org' }
+    maven{ url = 'https://maven.ryanhcode.dev/releases' }
 }
 
-dependencies {
-    compileOnly annotationProcessor("org.ow2.asm:asm-tree:9.6")
-    compileOnly("org.spongepowered:mixin:0.8.5")
-    runtimeOnly("io.github.llamalad7:mixinextras-common:0.5.3")
-    // fabric and neoforge both bundle mixinextras, so it is safe to use it in common
-    compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.5.3'
-    annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.5.3'
-
-    compileOnly "curse.maven:jinxedlib-1203401:6269067"
-
+loom{
+    accessWidenerPath = project(':fabric').file('src/main/resources/bygone.classtweaker').absolutePath
+    runs.clear()
 }
 
-configurations {
-    commonJava {
-        canBeResolved = false
-        canBeConsumed = true
-    }
-    commonResources {
-        canBeResolved = false
-        canBeConsumed = true
-    }
+tasks.withType(AbstractRunTask).configureEach{
+    enabled = false
+    group = null
+    description = 'Unavailable in common. Use :fabric:runClient or :neoforge:runClient.'
 }
 
-sourceSets.main.resources.srcDir 'src/generated/resources'
-artifacts {
-    commonJava sourceSets.main.java.sourceDirectories.singleFile
-    sourceSets.main.resources.sourceDirectories.forEach {
-        commonResources it
+sourceSets.main.resources{
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+}
+
+dependencies{
+    minecraft libs.minecraft
+    mappings loom.layered{
+        officialMojangMappings()
+        parchment variantOf(libs.parchment){ artifactType 'zip' }
     }
 
-    tasks.withType(Javadoc).configureEach {
-        failOnError = false
-        options.addStringOption('Xdoclint:none', '-quiet')
-    }
+    compileOnly libs.mixin
+    compileOnly libs.mixin.extras
 
+    compileOnly libs.fabric.loader // to suppress fucking EnvType errors
+    modImplementation fabricApi.module('fabric-transitive-access-wideners-v1', libs.versions.fabric.api.get())
+    modCompileOnly libs.fabric.jinxedlib
+    modCompileOnly libs.fabric.sable.companion
+}
+
+tasks.withType(JavaCompile).configureEach{
+    it.options.encoding = 'UTF-8'
+    it.options.release = 21
+    it.options.compilerArgs.add('-Xlint:-processing')
+}
+
+jar{
+    from(project(':').file('CREDITS').absolutePath, project(':').file('LICENSE').absolutePath)
 }

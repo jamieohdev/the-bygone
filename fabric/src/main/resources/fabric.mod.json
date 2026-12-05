@@ -1,41 +1,43 @@
 {
-    "schemaVersion": 1,
-    "id": "${mod_id}",
-    "version": "${version}",
-    "accessWidener": "bygone.accesswidener",
-    "name": "${mod_name}",
-    "description": "${description}",
-    "authors": [
-        "Programmers: Jamie, soumeh, TheLyingCake (BIG BEAK ARMOR), TelepathicGrunt(Generation code!), TheInfamous1 (Hook!), Catalyst (Trees & Features!) & Klinbee (World gen!!)",
-        "Artists: boomsh0t (concept art), patchouli, CrispyTwig, gladosedition (Scuttle concept!) & betwixer (textures)",
-        "Music / Sounds: LudoCrypt, MistaJubb & Quizzly_",
-        "Playtesters: reider, vibrissae, Ethan_4D (The Bug Finder) & DsTheSecond"
-    ],
-    "contact": {
-        "homepage": "https://fabricmc.net/",
-        "sources": "https://github.com/FabricMC/fabric-example-mod"
-    },
-    "license": "${license}",
-    "icon": "${mod_id}.png",
-    "environment": "*",
-    "entrypoints": {
-        "main": [
-          "com.jamiedev.bygone.BygoneFabric"
-        ],
-        "client": ["com.jamiedev.bygone.client.BygoneClientFabric"],
-        "fabric-datagen": [
-            "com.jamiedev.bygone.FabricDatagen"
-        ]
-    },
-    "mixins": [
-        "${mod_id}.mixins.json",
-        "${mod_id}.fabric.mixins.json"
-    ],
-    "depends": {
-        "fabricloader": ">=${fabric_loader_version}",
-        "fabric-api": "*",
-        "minecraft": ">=${minecraft_version}",
-        "java": ">=${java_version}"
-    }
+  "schemaVersion": 1,
+  "id": "${modid}",
+  "version": "${version}",
+  "entrypoints": {
+    "main": [ "com.juniperdev.bygone.BygoneFabric" ],
+    "client": [ "com.juniperdev.bygone.client.BygoneClientFabric" ],
+    "fabric-datagen": [ "com.juniperdev.bygone.core.datagen.DataFabricGenerator" ]
+  },
+  "mixins": [
+    "${modid}.mixins.json",
+    "${modid}.fabric.mixins.json"
+  ],
+  "accessWidener": "${modid}.classtweaker",
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": ">=0.19.3",
+    "fabric-api": ">=0.115.6",
+    "jinxedlib": ">=1.0.3",
+    "lithostitched": ">=1.7.0",
+    "moredensityfunctions": ">=2.3.0",
+    "sablecompanion": ">=1.6.0"
+  },
+
+  "name": "${modname}",
+  "description": "${description}",
+  "icon": "icon.png",
+  "authors": [
+    "${credits_programmers}",
+    "${credits_planning}",
+    "${credits_artists}",
+    "${credits_sound}",
+    "${credits_playtesting}",
+    "${credits_trailer}"
+  ],
+  "contributors": [ "${credits_other}" ],
+  "contact": {
+    "homepage": "${contact_modrinth}",
+    "sources": "${contact_repo}",
+    "discord": "${contact_discord}"
+  },
+  "license": "${license}"
 }
-  

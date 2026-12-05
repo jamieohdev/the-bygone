@@ -1,10 +1,11 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.jamiedev.bygone.core.mixin",
+  "package": "com.juniperdev.bygone.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "FlowingFluidMixin"
+    "FlowingFluidMixin",
+    "InterAttachmentMixinNeoForge"
   ],
   "client": [
     "client.NeoForgeLevelRendererMixin"

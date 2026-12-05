@@ -1,36 +1,30 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.jamiedev.bygone.core.mixin",
-  "refmap": "${mod_id}.refmap.json",
+  "package": "com.juniperdev.bygone.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AllayMixin",
     "AxeItemAccess",
-    "BundleContentsMixin",
-    "BundleContentsMutableMixin",
-    "BundleItemMixin",
+    "BundleContentsLegacyMixin",
+    "DecoratedPotPatternsMixin",
     "DoorBlockMixin",
     "EmptyMapMixin",
     "FarmlandBlockMixin",
     "FishingHookMixin",
-    "LevelMixin",
+    "FogTypeMixin",
     "LivingEntityMixin",
     "LivingEntityMixinVex",
     "MapItemMixin",
     "MobBucketItemMixin",
-    "MobMixin",
     "NaturalSpawnerMixin",
-    "PlayerMixin",
-    "PortalProcessorAccessor",
+    "ServerGamePacketListenerImplMixin",
     "ServerLevelMixin",
-    "SpawnStateMixin",
-    "VexMixin",
-    "FogTypeInvoker"
+    "StateDefinitionBuilderAccessor",
+    "VexMixin"
   ],
   "client": [
     "client.BipedEntityModelMixin",
-    "client.EntityPhaseMeterGuiMixin",
     "client.GameRendererMixin",
     "client.LevelChunkMixin",
     "client.LevelRendererMixin",
@@ -42,5 +36,5 @@
   ],
   "injectors": {
     "defaultRequire": 1
-	}
+  }
 }

@@ -1,84 +1,76 @@
-plugins {
-    id 'multiloader-loader'
-    id 'fabric-loom'
-    id "com.modrinth.minotaur" version "2.+"
+plugins{ alias libs.plugins.fabric.loom }
+repositories{
+    maven{ url = 'https://api.modrinth.com/maven' }
+    maven{ url = 'https://maven.parchmentmc.org' }
+    maven{ url = 'https://maven.ryanhcode.dev/releases' }
 }
-repositories {
-    maven {
-        url = "https://api.modrinth.com/maven"
-    }
-    maven {
-        url = "https://cursemaven.com/"
+
+base{ archivesName = "${project.modid}-${project.name}-${libs.versions.minecraft.get()}" }
+loom{
+    accessWidenerPath = file("src/main/resources/${project.modid}.classtweaker")
+    mods{ "${project.modid}"{
+        sourceSet sourceSets.main
+        sourceSet project(':common').sourceSets.main
+    } }
+
+    runs{
+        configureEach{
+            configName = "Fabric ${it.name.capitalize()} (${project.path})"
+            ideConfigGenerated = true
+        }
+        client{ client() }
+        server{ server() }
     }
 }
-dependencies {
-    minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
+
+fabricApi{
+    configureDataGeneration{
+        modId = project.modid
+        outputDirectory = rootProject.file('common/src/generated/resources')
+        addToResources = false
+    }
+}
+
+configurations{
+    dependencyScope('common')
+    resolvable('commoners'){ extendsFrom(common) }
+    implementation.extendsFrom(common)
+}
+dependencies{
+    common(project(':common')){ transitive = false }
+
+    minecraft libs.minecraft
+    mappings loom.layered{
         officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-
-    if (project.use_rei.toBoolean()) {
-        modImplementation "me.shedaniel.cloth:cloth-config-fabric:$cloth_config_version"
+        parchment variantOf(libs.parchment){ artifactType 'zip' }
     }
 
-    // Mod Dependencies
+    modImplementation libs.fabric.loader
+    modImplementation libs.fabric.api
+    modImplementation libs.fabric.jinxedlib
+    modImplementation libs.fabric.lithostitched
+    modImplementation libs.fabric.moredfs
+    modImplementation libs.fabric.sable.companion
 
-    implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
-    modImplementation "curse.maven:lithostitched-936015:6703597"
-    modImplementation "curse.maven:jinxedlib-1203401:6268910"
-    include "curse.maven:jinxedlib-1203401:6268910"
-    modImplementation "maven.modrinth:HAVlno45:ZtCCIg0D"
-    include "maven.modrinth:HAVlno45:ZtCCIg0D"
-
-    //modImplementation "curse.maven:supermartijn642s-core-lib-454372:6076743" // Needed for formations, despite none of the documentation or pages saying so...
-    //modImplementation "curse.maven:formations-915115:5550394"
+    include libs.fabric.moredfs
+    include libs.fabric.sable.companion
 }
 
-loom {
-    def aw = file("src/main/resources/${mod_id}.accesswidener")
-    if (aw.exists()) {
-        accessWidenerPath.set(aw)
-    }
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
-    }
-    runs {
-        client {
-            client()
-            setConfigName('Fabric Client')
-            ideConfigGenerated(true)
-            runDir('runs/client')
-        }
-        server {
-            server()
-            setConfigName('Fabric Server')
-            ideConfigGenerated(true)
-            runDir('runs/server')
-        }
+
+def properties = providers.gradlePropertiesPrefixedBy('').get()
+processResources{
+    inputs.properties properties
+    filesMatching(['fabric.mod.json']){
+        expand properties
     }
 }
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")// Remember to have the MODRINTH_TOKEN environment variable set or else this will fail - just make sure it stays private!
-    projectId = modrinth_project_id // This can be the project ID or the slug. Either will work!
-    versionNumber = "fabric-$minecraft_version-$version" // You don't need to set this manually. Will fail if Modrinth has this version already
-    versionType = "release" // This is the default -- can also be `beta` or `alpha`
-    uploadFile = remapJar // With Loom, this MUST be set to `remapJar` instead of `jar`!
-    gameVersions = [minecraft_version] // Must be an array, even with only one version
-    dependencies { // A special DSL for creating dependencies
-        // scope.type
-        // The scope can be `required`, `optional`, `incompatible`, or `embedded`
-        // The type can either be `project` or `version`
-        required.project "fabric-api" // Creates a new required dependency on Fabric API
-        //   optional.version "sodium", "mc1.19.3-0.4.8" // Creates a new optional dependency on this specific version of Sodium
-    }
+
+tasks.withType(JavaCompile).configureEach{
+    it.options.encoding = 'UTF-8'
+    it.options.release = 21
 }
-afterEvaluate {
-    loom.runs.configureEach {
-        vmArgs "-XX:+IgnoreUnrecognizedVMOptions",
-                "-XX:+AllowEnhancedClassRedefinition",
-                "-javaagent:${configurations.compileClasspath.find { it.name.contains("sponge-mixin") }}"
-    }
+
+jar{
+    dependsOn configurations.commoners
+    from{ configurations.commoners.collect{ zipTree(it) } }
 }

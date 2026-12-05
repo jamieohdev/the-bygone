@@ -1,0 +1,101 @@
+package com.juniperdev.bygone.common.entity.ai;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
+
+import org.jetbrains.annotations.Nullable;
+import java.util.EnumSet;
+import java.util.Optional;
+import java.util.function.Predicate;
+
+public class AvoidBlockGoal extends Goal {
+
+    /**
+     * @author CrimsonCrips (https://github.com/CrimsonCrips)
+     * Please check them out!!
+     */
+    protected final PathfinderMob mob;
+    protected final float maxDist;
+    protected final PathNavigation pathNav;
+    protected final Predicate<BlockPos> posFilter;
+    private final double walkSpeedModifier;
+    private final double sprintSpeedModifier;
+    @Nullable
+    protected Path path;
+    @Nullable
+    protected BlockPos toAvoid;
+
+
+    /**
+     * Goal that helps mobs avoid mobs of a specific class
+     */
+    public AvoidBlockGoal(PathfinderMob pMob, float pMaxDistance, double pWalkSpeedModifier, double pSprintSpeedModifier, Predicate<BlockPos> posFilter) {
+        this.mob = pMob;
+        this.maxDist = pMaxDistance;
+        this.walkSpeedModifier = pWalkSpeedModifier;
+        this.sprintSpeedModifier = pSprintSpeedModifier;
+        this.posFilter = posFilter;
+        this.pathNav = pMob.getNavigation();
+        this.setFlags(EnumSet.of(Flag.MOVE));
+    }
+
+    /**
+     * Returns whether execution should begin. You can also read and cache any state necessary for execution in this
+     * method as well.
+     */
+    @Override
+    public boolean canUse() {
+        if(mob.tickCount % 20 == 0) this.toAvoid = BlockPos.findClosestMatch(this.mob.blockPosition(), 8, 4, posFilter).orElse(null);
+        if (this.toAvoid != null) {
+            Vec3 posAway = DefaultRandomPos.getPosAway(mob, 16, 7, this.toAvoid.getCenter());
+            if (posAway != null && this.mob.distanceToSqr(posAway.x, posAway.y, posAway.z) > this.mob.distanceToSqr(this.toAvoid.getCenter())) {
+                this.path = this.pathNav.createPath(posAway.x, posAway.y, posAway.z, 0);
+                if (this.path != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Returns whether an in-progress EntityAMIBase should continue executing
+     */
+    @Override
+    public boolean canContinueToUse() {
+        return !this.pathNav.isDone();
+    }
+
+    /**
+     * Execute a one shot task or start executing a continuous task
+     */
+    @Override
+    public void start() {
+        this.pathNav.moveTo(this.path, this.walkSpeedModifier);
+    }
+
+    /**
+     * Reset the task's internal state. Called when this task is interrupted by another one
+     */
+    @Override
+    public void stop() {
+        this.toAvoid = null;
+    }
+
+    /**
+     * Keep ticking a continuous task that has already been started
+     */
+    @Override
+    public void tick() {
+        if (this.mob.distanceToSqr(this.toAvoid.getCenter()) < 49.0D) {
+            this.mob.getNavigation().setSpeedModifier(this.sprintSpeedModifier);
+        } else {
+            this.mob.getNavigation().setSpeedModifier(this.walkSpeedModifier);
+        }
+    }
+}

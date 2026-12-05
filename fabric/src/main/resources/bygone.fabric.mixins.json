@@ -1,19 +1,20 @@
 {
   "required": true,
-  "package": "com.jamiedev.bygone.core.mixin",
+  "package": "com.juniperdev.bygone.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CowEntityMixinFabric",
-    "DecoratedPotPatternsMixin",
-    "MobCategoryMixin",
+    "InterAttachmentMixinFabric",
+    "MobCategoryMixinFabric",
+    "PrimaryLevelDataMixinFabric",
     "ServerLevelMixinFabric"
+  ],
+  "client": [
+    "client.HeartTypeMixinFabric",
+    "client.EffectInstanceMixinFabric",
+    "client.FogRendererMixinFabric",
+    "client.WorldOpenFlowsMixinFabric"
   ],
   "injectors": {
     "defaultRequire": 1
-  },
-  "client": [
-    "HeartTypeMixinFabric",
-    "client.EffectInstanceMixinFabric",
-    "client.FogRendererMixin"
-  ]
+  }
 }
