@@ -21,6 +21,12 @@ public class SkipperModel extends EntityModel<SkipperEntity> {
     private static final float SCUTTLE_LIFT_RADIANS = 0.15F;
     private static final float HEAD_YAW_FACTOR = 0.35F;
     private static final float HEAD_PITCH_FACTOR = 0.25F;
+    private static final float SHAKE_CYCLES = 3.0F;
+    private static final float SHAKE_WAVE_DURATION = 0.82F;
+    private static final float BODY_SHAKE_DELAY = 0.18F;
+    private static final float HEAD_SHAKE_ROLL_RADIANS = 0.32F;
+    private static final float BODY_SHAKE_ROLL_RADIANS = 0.22F;
+    private static final float RIDDEN_SHAKE_ROLL_FACTOR = 0.35F;
     private final ModelPart basePart;
     private final ModelPart leftLegPart;
     private final ModelPart rightLegPart;
@@ -138,10 +144,40 @@ public class SkipperModel extends EntityModel<SkipperEntity> {
         }
         this.headPart.yRot = netHeadYawDegrees * Mth.DEG_TO_RAD * HEAD_YAW_FACTOR;
         this.headPart.xRot = headPitchDegrees * Mth.DEG_TO_RAD * HEAD_PITCH_FACTOR;
+        float shakeProgress = skipper.getShakeProgress(partialTick);
+        if (shakeProgress > 0.0F && shakeProgress < 1.0F) {
+            float bodyRollRadians = skipper.isVehicle() ? BODY_SHAKE_ROLL_RADIANS * RIDDEN_SHAKE_ROLL_FACTOR : BODY_SHAKE_ROLL_RADIANS;
+            float shakeRollRadians = getShakeRoll(shakeProgress, BODY_SHAKE_DELAY, bodyRollRadians);
+            this.basePart.zRot = shakeRollRadians;
+            this.headPart.zRot = getShakeRoll(shakeProgress, 0.0F, HEAD_SHAKE_ROLL_RADIANS);
+
+            float cosRoll = Mth.cos(shakeRollRadians);
+            float sinRoll = Mth.sin(shakeRollRadians);
+            float leftLegX = this.leftLegPart.x;
+            float leftLegY = this.leftLegPart.y;
+            this.leftLegPart.x = cosRoll * leftLegX + sinRoll * leftLegY;
+            this.leftLegPart.y = cosRoll * leftLegY - sinRoll * leftLegX;
+            this.leftLegPart.zRot -= shakeRollRadians;
+
+            float rightLegX = this.rightLegPart.x;
+            float rightLegY = this.rightLegPart.y;
+            this.rightLegPart.x = cosRoll * rightLegX + sinRoll * rightLegY;
+            this.rightLegPart.y = cosRoll * rightLegY - sinRoll * rightLegX;
+            this.rightLegPart.zRot -= shakeRollRadians;
+        }
     }
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int colorArgb) {
         this.basePart.render(poseStack, vertexConsumer, packedLight, packedOverlay, colorArgb);
+    }
+
+    private static float getShakeRoll(float shakeProgress, float delay, float amplitudeRadians) {
+        float waveProgress = (shakeProgress - delay) / SHAKE_WAVE_DURATION;
+        if (waveProgress <= 0.0F || waveProgress >= 1.0F) {
+            return 0.0F;
+        }
+        float envelope = Mth.sin(waveProgress * Mth.PI);
+        return Mth.sin(waveProgress * Mth.TWO_PI * SHAKE_CYCLES) * envelope * envelope * amplitudeRadians;
     }
 }

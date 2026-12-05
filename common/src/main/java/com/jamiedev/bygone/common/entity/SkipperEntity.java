@@ -7,12 +7,14 @@ import com.jamiedev.bygone.core.registry.BGDimensions;
 import com.jamiedev.bygone.core.registry.BGItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
@@ -57,6 +59,9 @@ import javax.annotation.Nullable;
 public class SkipperEntity extends PathfinderMob implements Saddleable, ItemSteerable {
     private static final int STROKE_PERIOD_TICKS = 20;
     private static final int POWER_STROKE_TICKS = 5;
+    private static final int MIN_WET_TICKS = 20;
+    private static final int SHAKE_DURATION_TICKS = 22;
+    private static final int SHAKE_SPLASH_INTERVAL_TICKS = 3;
     private static final double MAX_HEALTH = 20.0;
     private static final double MOVEMENT_SPEED = 0.3;
     private static final double RIVER_NOISE_LIMIT = 0.055;
@@ -83,6 +88,7 @@ public class SkipperEntity extends PathfinderMob implements Saddleable, ItemStee
     private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(SkipperEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> BOOST_TIME = SynchedEntityData.defineId(SkipperEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> STROKE_START_TICK = SynchedEntityData.defineId(SkipperEntity.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Long> SHAKE_START_TICK = SynchedEntityData.defineId(SkipperEntity.class, EntityDataSerializers.LONG);
     private static final ResourceKey<NormalNoise.NoiseParameters> LOWER_RIVER = ResourceKey.create(Registries.NOISE, Bygone.id("rivers/lower"));
     private static final ResourceKey<NormalNoise.NoiseParameters> UPPER_RIVER = ResourceKey.create(Registries.NOISE, Bygone.id("rivers/upper"));
     public static final SpawnPlacementType ON_WATER_SURFACE = new SpawnPlacementType() {
@@ -110,6 +116,7 @@ public class SkipperEntity extends PathfinderMob implements Saddleable, ItemStee
     private long paddleAnimationStartTick = -1L;
     private float paddleAnimationAmount;
     private float previousPaddleAnimationAmount;
+    private int wetTicks;
 
     public SkipperEntity(EntityType<? extends SkipperEntity> entityType, Level level) {
         super(entityType, level);
@@ -210,6 +217,7 @@ public class SkipperEntity extends PathfinderMob implements Saddleable, ItemStee
         entityDataBuilder.define(SADDLED, false);
         entityDataBuilder.define(BOOST_TIME, 0);
         entityDataBuilder.define(STROKE_START_TICK, -1L);
+        entityDataBuilder.define(SHAKE_START_TICK, -1L);
     }
 
     @Override
@@ -350,6 +358,18 @@ public class SkipperEntity extends PathfinderMob implements Saddleable, ItemStee
             }
             this.resetFallDistance();
         }
+        if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
+            this.tickWaterShake(serverLevel);
+        }
+    }
+
+    public float getShakeProgress(float partialTick) {
+        long shakeStartTick = this.entityData.get(SHAKE_START_TICK);
+        if (shakeStartTick < 0L || !this.isAlive()) {
+            return 0.0F;
+        }
+        long elapsedTicks = this.level().getGameTime() - shakeStartTick;
+        return Mth.clamp((elapsedTicks + partialTick) / SHAKE_DURATION_TICKS, 0.0F, 1.0F);
     }
 
     public float getPaddleAnimationProgress(float partialTick) {
@@ -403,6 +423,37 @@ public class SkipperEntity extends PathfinderMob implements Saddleable, ItemStee
     protected void updateWalkAnimation(float horizontalDistance) {
         super.updateWalkAnimation(this.isRiddenMovementBlocked()
             ? Math.max(horizontalDistance, BLOCKED_WALK_ANIMATION_DISTANCE) : horizontalDistance);
+    }
+
+    private void tickWaterShake(ServerLevel serverLevel) {
+        if (this.isInWater() || this.isOverWater()) {
+            this.wetTicks = Math.min(this.wetTicks + 1, MIN_WET_TICKS);
+            this.entityData.set(SHAKE_START_TICK, -1L);
+            return;
+        }
+
+        long gameTick = serverLevel.getGameTime();
+        if (this.wetTicks < MIN_WET_TICKS) {
+            this.wetTicks = 0;
+        } else if (this.onGround()) {
+            this.wetTicks = 0;
+            this.entityData.set(SHAKE_START_TICK, gameTick);
+            this.playSound(SoundEvents.WOLF_SHAKE, 0.55F, 1.1F);
+        }
+
+        long shakeStartTick = this.entityData.get(SHAKE_START_TICK);
+        if (shakeStartTick < 0L) {
+            return;
+        }
+        long elapsedTicks = gameTick - shakeStartTick;
+        if (elapsedTicks >= SHAKE_DURATION_TICKS) {
+            this.entityData.set(SHAKE_START_TICK, -1L);
+        } else if (elapsedTicks >= SHAKE_SPLASH_INTERVAL_TICKS && elapsedTicks < SHAKE_DURATION_TICKS - SHAKE_SPLASH_INTERVAL_TICKS
+            && elapsedTicks % SHAKE_SPLASH_INTERVAL_TICKS == 0) {
+            double horizontalSpread = this.getBbWidth() * 0.3;
+            serverLevel.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY(0.55), this.getZ(), 4,
+                horizontalSpread, 0.14, horizontalSpread, 0.0);
+        }
     }
 
     private boolean isRiddenMovementBlocked() {
