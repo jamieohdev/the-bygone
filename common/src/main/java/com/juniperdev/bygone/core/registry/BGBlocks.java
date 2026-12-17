@@ -16,6 +16,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
@@ -33,349 +34,247 @@ import java.util.function.ToIntFunction;
 import static net.minecraft.world.level.block.Blocks.DIRT;
 
 public class BGBlocks {
-
-    public static final Supplier<Block> BIG_BEAK_EGG = registerBlock(
-            "big_beak_egg",
-            () -> new BigBeakEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SNIFFER_EGG))
+    /* ========= bystone ========= */
+    public static final Supplier<Block> BYSTONE = register("bystone", () ->
+        new Block(props(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN).strength(0.8F, 1.6F))
+    );
+    public static final Supplier<Block> COBBLED_BYSTONE = register("cobbled_bystone", () ->
+        new Block(props(BYSTONE).strength(0.4F, 0.8F))
+    );
+    public static final Supplier<Block> COBBLED_BYSTONE_STAIRS = register("cobbled_bystone_stairs", () ->
+        new StairBlock(COBBLED_BYSTONE.get().defaultBlockState(), props(COBBLED_BYSTONE))
+    );
+    public static final Supplier<Block> COBBLED_BYSTONE_SLAB = register("cobbled_bystone_slab", () ->
+        new SlabBlock(props(COBBLED_BYSTONE))
+    );
+    public static final Supplier<Block> COBBLED_BYSTONE_WALL = register("cobbled_bystone_wall", () ->
+        new WallBlock(props(COBBLED_BYSTONE).forceSolidOn())
     );
 
-    public static final Supplier<Block> WHITE_GLOW_CONCRETE = registerBlock(
-            "white_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.WHITE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
+    /* --------- polished bystone --------- */
+    public static final Supplier<Block> POLISHED_BYSTONE = register("polished_bystone", () ->
+        new Block(props(BYSTONE))
     );
-    public static final Supplier<Block> ORANGE_GLOW_CONCRETE = registerBlock(
-            "orange_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.ORANGE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
+    public static final Supplier<Block> POLISHED_BYSTONE_STAIRS = register("polished_bystone_stairs", () ->
+        new StairBlock(POLISHED_BYSTONE.get().defaultBlockState(), props(POLISHED_BYSTONE))
     );
-    public static final Supplier<Block> MAGENTA_GLOW_CONCRETE = registerBlock(
-            "magenta_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.MAGENTA)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
+    public static final Supplier<Block> POLISHED_BYSTONE_SLAB = register("polished_bystone_slab", () ->
+        new SlabBlock(props(POLISHED_BYSTONE))
     );
-    public static final Supplier<Block> LIGHT_BLUE_GLOW_CONCRETE = registerBlock(
-            "light_blue_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.LIGHT_BLUE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
+    public static final Supplier<Block> POLISHED_BYSTONE_WALL = register("polished_bystone_wall", () ->
+        new WallBlock(props(POLISHED_BYSTONE).forceSolidOn())
     );
-    public static final Supplier<Block> YELLOW_GLOW_CONCRETE = registerBlock(
-            "yellow_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.YELLOW)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> LIME_GLOW_CONCRETE = registerBlock(
-            "lime_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.LIME)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> PINK_GLOW_CONCRETE = registerBlock(
-            "pink_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.PINK)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> GRAY_GLOW_CONCRETE = registerBlock(
-            "gray_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.GRAY)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> LIGHT_GRAY_GLOW_CONCRETE = registerBlock(
-            "light_gray_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.LIGHT_GRAY)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> CYAN_GLOW_CONCRETE = registerBlock(
-            "cyan_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.CYAN)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> PURPLE_GLOW_CONCRETE = registerBlock(
-            "purple_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.PURPLE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> BLUE_GLOW_CONCRETE = registerBlock(
-            "blue_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.BLUE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> BROWN_GLOW_CONCRETE = registerBlock(
-            "brown_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.BROWN)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> GREEN_GLOW_CONCRETE = registerBlock(
-            "green_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.GREEN)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> RED_GLOW_CONCRETE = registerBlock(
-            "red_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.RED)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> BLACK_GLOW_CONCRETE = registerBlock(
-            "black_glow_concrete",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(DyeColor.BLACK)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.8F)
-                    .lightLevel(state -> 14))
-    );
-    public static final Supplier<Block> WHITE_GLOW_CONCRETE_POWDER = registerBlock(
-            "white_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    WHITE_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.WHITE)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> ORANGE_GLOW_CONCRETE_POWDER = registerBlock(
-            "orange_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    ORANGE_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.ORANGE)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> MAGENTA_GLOW_CONCRETE_POWDER = registerBlock(
-            "magenta_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    MAGENTA_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.MAGENTA)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> LIGHT_BLUE_GLOW_CONCRETE_POWDER = registerBlock(
-            "light_blue_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    LIGHT_BLUE_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> YELLOW_GLOW_CONCRETE_POWDER = registerBlock(
-            "yellow_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    YELLOW_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.YELLOW)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> LIME_GLOW_CONCRETE_POWDER = registerBlock(
-            "lime_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    LIME_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.LIME)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> PINK_GLOW_CONCRETE_POWDER = registerBlock(
-            "pink_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    PINK_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.PINK)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> GRAY_GLOW_CONCRETE_POWDER = registerBlock(
-            "gray_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    GRAY_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.GRAY)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> LIGHT_GRAY_GLOW_CONCRETE_POWDER = registerBlock(
-            "light_gray_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    LIGHT_GRAY_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.LIGHT_GRAY)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> CYAN_GLOW_CONCRETE_POWDER = registerBlock(
-            "cyan_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    CYAN_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.CYAN)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> PURPLE_GLOW_CONCRETE_POWDER = registerBlock(
-            "purple_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    PURPLE_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.PURPLE)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> BLUE_GLOW_CONCRETE_POWDER = registerBlock(
-            "blue_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    BLUE_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.BLUE)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> BROWN_GLOW_CONCRETE_POWDER = registerBlock(
-            "brown_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    BROWN_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.BROWN)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> GREEN_GLOW_CONCRETE_POWDER = registerBlock(
-            "green_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    GREEN_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.GREEN)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> RED_GLOW_CONCRETE_POWDER = registerBlock(
-            "red_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    RED_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.RED)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
-    );
-    public static final Supplier<Block> BLACK_GLOW_CONCRETE_POWDER = registerBlock(
-            "black_glow_concrete_powder",
-            () -> new ConcretePowderBlock(
-                    BLACK_GLOW_CONCRETE.get(),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(DyeColor.BLACK)
-                            .instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.5F)
-                            .sound(SoundType.SAND)
-                            .lightLevel(state -> 14)
-            )
+    public static final Supplier<Block> CHISELED_POLISHED_BYSTONE = register("chiseled_polished_bystone", () ->
+        new Block(props(POLISHED_BYSTONE))
     );
 
+    /* --------- polished bystone brick --------- */
+    public static final Supplier<Block> POLISHED_BYSTONE_BRICK = register("polished_bystone_bricks", () ->
+        new Block(props(POLISHED_BYSTONE))
+    );
+    public static final Supplier<Block> POLISHED_BYSTONE_BRICK_STAIRS = register("polished_bystone_bricks_stairs", () ->
+        new StairBlock(POLISHED_BYSTONE_BRICK.get().defaultBlockState(), props(POLISHED_BYSTONE_BRICK))
+    );
+    public static final Supplier<Block> POLISHED_BYSTONE_BRICK_SLAB = register("polished_bystone_bricks_slab", () ->
+        new SlabBlock(props(POLISHED_BYSTONE_BRICK))
+    );
+    public static final Supplier<Block> POLISHED_BYSTONE_BRICK_WALL = register("polished_bystone_bricks_wall", () ->
+        new WallBlock(props(POLISHED_BYSTONE_BRICK).forceSolidOn())
+    );
+    public static final Supplier<Block> POLISHED_BYSTONE_SHINGLES = register("polished_bystone_shingles", () ->
+        new Block(props(POLISHED_BYSTONE_BRICK))
+    );
+
+    /* --------- bystone ores --------- */
+    public static final Supplier<Block> BYSTONE_COAL_ORE = register("bystone_coal_ore", () ->
+        new DropExperienceBlock(UniformInt.of(0, 2), props(BYSTONE).strength(1.6F))
+    );
+    public static final Supplier<Block> BYSTONE_COPPER_ORE = register("bystone_copper_ore", () ->
+        new Block(props(BYSTONE_COAL_ORE))
+    );
+    public static final Supplier<Block> BYSTONE_IRON_ORE = register("bystone_iron_ore", () ->
+        new Block(props(BYSTONE_COAL_ORE))
+    );
+    public static final Supplier<Block> BYSTONE_GOLD_ORE = register("bystone_gold_ore", () ->
+        new Block(props(BYSTONE_COAL_ORE))
+    );
+
+
+
+    /* ========= byslate ========= */
+    public static final Supplier<Block> BYSLATE = register("byslate", () ->
+        new Block(props(Blocks.DEEPSLATE))
+    );
+    public static final Supplier<Block> COBBLED_BYSLATE = register("cobbled_byslate", () ->
+        new Block(props(BYSLATE).strength(1.5F, 3F))
+    );
+    public static final Supplier<Block> COBBLED_BYSLATE_STAIRS = register("cobbled_byslate_stairs", () ->
+        new StairBlock(COBBLED_BYSLATE.get().defaultBlockState(), props(COBBLED_BYSLATE))
+    );
+    public static final Supplier<Block> COBBLED_BYSLATE_SLAB = register("cobbled_byslate_slab", () ->
+        new SlabBlock(props(COBBLED_BYSLATE))
+    );
+    public static final Supplier<Block> COBBLED_BYSLATE_WALL = register("cobbled_byslate_wall", () ->
+        new WallBlock(props(COBBLED_BYSLATE).forceSolidOn())
+    );
+
+    /* --------- polished byslate --------- */
+    public static final Supplier<Block> POLISHED_BYSLATE = register("polished_byslate", () ->
+        new Block(props(BYSLATE))
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_STAIRS = register("polished_byslate_stairs", () ->
+        new StairBlock(POLISHED_BYSLATE.get().defaultBlockState(), props(POLISHED_BYSLATE))
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_SLAB = register("polished_byslate_slab", () ->
+        new SlabBlock(props(POLISHED_BYSLATE))
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_WALL = register("polished_byslate_wall", () ->
+        new WallBlock(props(POLISHED_BYSLATE).forceSolidOn())
+    );
+    public static final Supplier<Block> CHISELED_POLISHED_BYSLATE = register("chiseled_polished_byslate", () ->
+        new Block(props(POLISHED_BYSLATE))
+    );
+
+    /* --------- polished byslate brick --------- */
+    public static final Supplier<Block> POLISHED_BYSLATE_BRICK = register("polished_byslate_bricks", () ->
+        new Block(props(POLISHED_BYSLATE))
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_BRICK_STAIRS = register("polished_byslate_bricks_stairs", () ->
+        new StairBlock(POLISHED_BYSLATE_BRICK.get().defaultBlockState(), props(POLISHED_BYSLATE_BRICK))
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_BRICK_SLAB = register("polished_byslate_bricks_slab", () ->
+        new SlabBlock(props(POLISHED_BYSLATE_BRICK))
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_BRICK_WALL = register("polished_byslate_bricks_wall", () ->
+        new WallBlock(props(POLISHED_BYSLATE_BRICK).forceSolidOn())
+    );
+    public static final Supplier<Block> POLISHED_BYSLATE_SHINGLES = register("polished_byslate_shingles", () ->
+        new Block(props(POLISHED_BYSLATE_BRICK))
+    );
+
+    /* --------- byslate ores --------- */
+    public static final Supplier<Block> BYSLATE_COAL_ORE = register("byslate_coal_ore", () ->
+        new DropExperienceBlock(UniformInt.of(0, 2), props(BYSLATE).strength(4.5F, 3F))
+    );
+    public static final Supplier<Block> BYSLATE_COPPER_ORE = register("byslate_copper_ore", () ->
+        new Block(props(BYSLATE_COAL_ORE))
+    );
+    public static final Supplier<Block> BYSLATE_IRON_ORE = register("byslate_iron_ore", () ->
+        new Block(props(BYSLATE_COAL_ORE))
+    );
+    public static final Supplier<Block> BYSLATE_GOLD_ORE = register("byslate_gold_ore", () ->
+        new Block(props(BYSLATE_COAL_ORE))
+    );
+
+
+
+    /* ========= glow concrete ========= */
+    public static final Supplier<Block> WHITE_GLOW_CONCRETE = register("white_glow_concrete", () ->
+        new Block(props(Blocks.WHITE_CONCRETE).lightLevel(state -> 14))
+    );
+    public static final Supplier<Block> ORANGE_GLOW_CONCRETE = register("orange_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.ORANGE))
+    );
+    public static final Supplier<Block> MAGENTA_GLOW_CONCRETE = register("magenta_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.MAGENTA))
+    );
+    public static final Supplier<Block> LIGHT_BLUE_GLOW_CONCRETE = register("light_blue_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.LIGHT_BLUE))
+    );
+    public static final Supplier<Block> YELLOW_GLOW_CONCRETE = register("yellow_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.YELLOW))
+    );
+    public static final Supplier<Block> LIME_GLOW_CONCRETE = register("lime_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.LIME))
+    );
+    public static final Supplier<Block> PINK_GLOW_CONCRETE = register("pink_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.PINK))
+    );
+    public static final Supplier<Block> GRAY_GLOW_CONCRETE = register("gray_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.GRAY))
+    );
+    public static final Supplier<Block> LIGHT_GRAY_GLOW_CONCRETE = register("light_gray_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.LIGHT_GRAY))
+    );
+    public static final Supplier<Block> CYAN_GLOW_CONCRETE = register("cyan_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.CYAN))
+    );
+    public static final Supplier<Block> PURPLE_GLOW_CONCRETE = register("purple_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.PURPLE))
+    );
+    public static final Supplier<Block> BLUE_GLOW_CONCRETE = register("blue_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.BLUE))
+    );
+    public static final Supplier<Block> BROWN_GLOW_CONCRETE = register("brown_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.BROWN))
+    );
+    public static final Supplier<Block> GREEN_GLOW_CONCRETE = register("green_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.GREEN))
+    );
+    public static final Supplier<Block> RED_GLOW_CONCRETE = register("red_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.RED))
+    );
+    public static final Supplier<Block> BLACK_GLOW_CONCRETE = register("black_glow_concrete", () ->
+        new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.BLACK))
+    );
+
+    /* --------- glow concrete powder --------- */
+    public static final Supplier<Block> WHITE_GLOW_CONCRETE_POWDER = register("white_glow_concrete_powder", () ->
+        new ConcretePowderBlock(WHITE_GLOW_CONCRETE.get(), props(Blocks.WHITE_CONCRETE_POWDER).lightLevel(state -> 14))
+    );
+    public static final Supplier<Block> ORANGE_GLOW_CONCRETE_POWDER = register("orange_glow_concrete_powder", () ->
+        new ConcretePowderBlock(ORANGE_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.ORANGE))
+    );
+    public static final Supplier<Block> MAGENTA_GLOW_CONCRETE_POWDER = register("magenta_glow_concrete_powder", () ->
+        new ConcretePowderBlock(MAGENTA_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.MAGENTA))
+    );
+    public static final Supplier<Block> LIGHT_BLUE_GLOW_CONCRETE_POWDER = register("light_blue_glow_concrete_powder", () ->
+        new ConcretePowderBlock(LIGHT_BLUE_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.LIGHT_BLUE))
+    );
+    public static final Supplier<Block> YELLOW_GLOW_CONCRETE_POWDER = register("yellow_glow_concrete_powder", () ->
+        new ConcretePowderBlock(YELLOW_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.YELLOW))
+    );
+    public static final Supplier<Block> LIME_GLOW_CONCRETE_POWDER = register("lime_glow_concrete_powder", () ->
+        new ConcretePowderBlock(LIME_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.LIME))
+    );
+    public static final Supplier<Block> PINK_GLOW_CONCRETE_POWDER = register("pink_glow_concrete_powder", () ->
+        new ConcretePowderBlock(PINK_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.PINK))
+    );
+    public static final Supplier<Block> GRAY_GLOW_CONCRETE_POWDER = register("gray_glow_concrete_powder", () ->
+        new ConcretePowderBlock(GRAY_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.GRAY))
+    );
+    public static final Supplier<Block> LIGHT_GRAY_GLOW_CONCRETE_POWDER = register("light_gray_glow_concrete_powder", () ->
+        new ConcretePowderBlock(LIGHT_GRAY_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.LIGHT_GRAY))
+    );
+    public static final Supplier<Block> CYAN_GLOW_CONCRETE_POWDER = register("cyan_glow_concrete_powder", () ->
+        new ConcretePowderBlock(CYAN_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.CYAN))
+    );
+    public static final Supplier<Block> PURPLE_GLOW_CONCRETE_POWDER = register("purple_glow_concrete_powder", () ->
+        new ConcretePowderBlock(PURPLE_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.PURPLE))
+    );
+    public static final Supplier<Block> BLUE_GLOW_CONCRETE_POWDER = register("blue_glow_concrete_powder", () ->
+        new ConcretePowderBlock(BLUE_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.BLUE))
+    );
+    public static final Supplier<Block> BROWN_GLOW_CONCRETE_POWDER = register("brown_glow_concrete_powder", () ->
+        new ConcretePowderBlock(BROWN_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.BROWN))
+    );
+    public static final Supplier<Block> GREEN_GLOW_CONCRETE_POWDER = register("green_glow_concrete_powder", () ->
+        new ConcretePowderBlock(GREEN_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.GREEN))
+    );
+    public static final Supplier<Block> RED_GLOW_CONCRETE_POWDER = register("red_glow_concrete_powder", () ->
+        new ConcretePowderBlock(RED_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.RED))
+    );
+    public static final Supplier<Block> BLACK_GLOW_CONCRETE_POWDER = register("black_glow_concrete_powder", () ->
+        new ConcretePowderBlock(BLACK_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.BLACK))
+    );
+
+
+
+
+
+
+
+    public static final Supplier<Block> BIG_BEAK_EGG = register("big_beak_egg", () -> new BigBeakEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SNIFFER_EGG)));
 
     public static final Supplier<Block> GUMBO_POT = registerBlock(
             "gumbo_pot", () ->
@@ -399,156 +298,6 @@ public class BGBlocks {
                                     .pushReaction(PushReaction.DESTROY), 1
                     )
     );
-    public static final Supplier<Block> POLISHED_BYSTONE = registerBlock(
-            "polished_bystone", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.8F))
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_SLAB = registerBlock(
-            "polished_bystone_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .strength(2.0F, 3.0F)
-                            .sound(SoundType.STONE)
-                            .ignitedByLava())
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_STAIRS = registerBlock(
-            "polished_bystone_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.POLISHED_BYSTONE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSTONE.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_WALL = registerBlock(
-            "polished_bystone_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSTONE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE = registerBlock(
-            "polished_byslate", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE))
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_SLAB = registerBlock(
-            "polished_byslate_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .strength(2.0F, 3.0F)
-                            .sound(SoundType.STONE)
-                            .ignitedByLava())
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_STAIRS = registerBlock(
-            "polished_byslate_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.POLISHED_BYSLATE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSLATE.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_WALL = registerBlock(
-            "polished_byslate_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSLATE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_BRICK = registerBlock(
-            "polished_bystone_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.8F))
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_BRICK_SLAB = registerBlock(
-            "polished_bystone_bricks_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .strength(2.0F, 3.0F)
-                            .sound(SoundType.STONE)
-                            .ignitedByLava())
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_BRICK_STAIRS = registerBlock(
-            "polished_bystone_bricks_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.POLISHED_BYSTONE_BRICK.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSTONE_BRICK.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_BRICK_WALL = registerBlock(
-            "polished_bystone_bricks_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSTONE_BRICK.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_BRICK = registerBlock(
-            "polished_byslate_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE))
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_BRICK_SLAB = registerBlock(
-            "polished_byslate_bricks_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .strength(2.0F, 3.0F)
-                            .sound(SoundType.STONE)
-                            .ignitedByLava())
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_BRICK_STAIRS = registerBlock(
-            "polished_byslate_bricks_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.POLISHED_BYSLATE_BRICK.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSLATE_BRICK.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_BRICK_WALL = registerBlock(
-            "polished_byslate_bricks_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.POLISHED_BYSLATE_BRICK.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> CHISELED_POLISHED_BYSTONE = registerBlock(
-            "chiseled_polished_bystone", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.8F))
-    );
-    public static final Supplier<Block> CHISELED_POLISHED_BYSLATE = registerBlock(
-            "chiseled_polished_byslate", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE))
-    );
-    public static final Supplier<Block> POLISHED_BYSTONE_SHINGLES = registerBlock(
-            "polished_bystone_shingles", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.8F))
-    );
-    public static final Supplier<Block> POLISHED_BYSLATE_SHINGLES = registerBlock(
-            "polished_byslate_shingles", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE))
-    );
 
     public static final Supplier<Block> ARCANE_CORE = registerBlockWithoutBlockItem(
             "arcane_core",
@@ -557,151 +306,6 @@ public class BGBlocks {
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 3.0F))
-    );
-    public static final Supplier<Block> BYSTONE_GOLD_ORE = registerBlock(
-            "bystone_gold_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 3.0F)
-            )
-    );
-    public static final Supplier<Block> BYSLATE_GOLD_ORE = registerBlock(
-            "byslate_gold_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.ofLegacyCopy(BYSTONE_GOLD_ORE.get())
-                            .mapColor(MapColor.DEEPSLATE)
-                            .strength(4.5F, 3.0F)
-                            .sound(SoundType.DEEPSLATE)
-            )
-    );
-    public static final Supplier<Block> BYSTONE_IRON_ORE = registerBlock(
-            "bystone_iron_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 3.0F)
-            )
-    );
-    public static final Supplier<Block> BYSLATE_IRON_ORE = registerBlock(
-            "byslate_iron_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.ofLegacyCopy(BYSTONE_IRON_ORE.get())
-                            .mapColor(MapColor.DEEPSLATE)
-                            .strength(4.5F, 3.0F)
-                            .sound(SoundType.DEEPSLATE)
-            )
-    );
-    public static final Supplier<Block> BYSTONE_COAL_ORE = registerBlock(
-            "bystone_coal_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 3.0F)
-            )
-    );
-    public static final Supplier<Block> BYSLATE_COAL_ORE = registerBlock(
-            "byslate_coal_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.ofLegacyCopy(BYSTONE_COAL_ORE.get())
-                            .mapColor(MapColor.DEEPSLATE)
-                            .strength(4.5F, 3.0F)
-                            .sound(SoundType.DEEPSLATE)
-            )
-    );
-    public static final Supplier<Block> BYSTONE_COPPER_ORE = registerBlock(
-            "bystone_copper_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 3.0F)
-            )
-    );
-    public static final Supplier<Block> BYSLATE_COPPER_ORE = registerBlock(
-            "byslate_copper_ore", () -> new DropExperienceBlock(
-                    ConstantInt.of(0),
-                    BlockBehaviour.Properties.ofLegacyCopy(BYSTONE_COPPER_ORE.get())
-                            .mapColor(MapColor.DEEPSLATE)
-                            .strength(4.5F, 3.0F)
-                            .sound(SoundType.DEEPSLATE)
-            )
-    );
-    public static final Supplier<Block> BYSTONE = registerBlock(
-            "bystone", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.8F))
-    );
-    public static final Supplier<Block> BYSLATE = registerBlock(
-            "byslate", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE))
-    );
-    public static final Supplier<Block> COBBLED_BYSTONE = registerBlock(
-            "cobbled_bystone", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.4F))
-    );
-    public static final Supplier<Block> COBBLED_BYSTONE_STAIRS = registerBlock(
-            "cobbled_bystone_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.COBBLED_BYSTONE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.COBBLED_BYSTONE.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> COBBLED_BYSTONE_SLAB = registerBlock(
-            "cobbled_bystone_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_BROWN)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .strength(2.0F, 3.0F)
-                            .sound(SoundType.STONE)
-                            .ignitedByLava())
-    );
-    public static final Supplier<Block> COBBLED_BYSTONE_WALL = registerBlock(
-            "cobbled_bystone_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.COBBLED_BYSTONE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> COBBLED_BYSLATE = registerBlock(
-            "cobbled_byslate", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.DEEPSLATE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(1.0F, 2.0F)
-                            .sound(SoundType.DEEPSLATE))
-    );
-    public static final Supplier<Block> COBBLED_BYSLATE_STAIRS = registerBlock(
-            "cobbled_byslate_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.COBBLED_BYSLATE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.COBBLED_BYSLATE.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> COBBLED_BYSLATE_SLAB = registerBlock(
-            "cobbled_byslate_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.COBBLED_BYSLATE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> COBBLED_BYSLATE_WALL = registerBlock(
-            "cobbled_byslate_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.COBBLED_BYSLATE.get()).strength(2.0f))
     );
     public static final Supplier<Block> CLOUD = registerBlock(
             "cloud", () ->
@@ -3191,6 +2795,27 @@ public class BGBlocks {
                 flower,
                 BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)
         );
+    }
+
+
+
+
+
+
+
+    // for context: this is a partially-completed migration. above methods are legacy
+    private static Supplier<Block> register(String name, Supplier<Block> block) {
+        return JinxedRegistryHelper.registerBlock(Bygone.MOD_ID, name, true, block);
+    }
+    private static Supplier<Block> registerItemless(String name, Supplier<Block> block) {
+        return JinxedRegistryHelper.registerBlock(Bygone.MOD_ID, name, false, block);
+    }
+
+    private static BlockBehaviour.Properties props(Block block){
+        return BlockBehaviour.Properties.ofFullCopy(block);
+    }
+    private static BlockBehaviour.Properties props(Supplier<Block> block){
+        return props(block.get());
     }
 
     public static void init() {
