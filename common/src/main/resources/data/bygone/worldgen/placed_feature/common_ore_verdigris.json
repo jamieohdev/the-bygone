@@ -11,7 +11,7 @@
           },
           "target": {
             "predicate_type": "minecraft:tag_match",
-            "tag": "bygone:byslate_ore_replaceables"
+            "tag": "bygone:ore_bearing_ground/byslate"
           }
         }
       ]

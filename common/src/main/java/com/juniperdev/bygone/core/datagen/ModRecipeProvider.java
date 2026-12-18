@@ -2251,22 +2251,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ingredient_1", has(BGBlocks.COBBLED_BYSTONE.get()))
                 .save(output, Bygone.id("bystone"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.7F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_COAL_ORE.get()))
                 .save(output, Bygone.id("coal_from_blasting_byslate_coal_ore"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.7F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_COAL_ORE.get()))
                 .save(output, Bygone.id("coal_from_blasting_bystone_coal_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.7F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_COAL_ORE.get()))
                 .save(output, Bygone.id("coal_from_smelting_byslate_coal_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.7F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_COAL_ORE.get()))
                 .save(output, Bygone.id("coal_from_smelting_bystone_coal_ore"));
@@ -2307,22 +2307,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ingredient_1", has(BGItems.PRIMORDIAL_FISH.get()))
                 .save(output, Bygone.id("cooked_primordial_fish_from_smoking"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.7F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_COPPER_ORE.get()))
                 .save(output, Bygone.id("copper_from_blasting_byslate_copper_ore"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.7F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_COPPER_ORE.get()))
                 .save(output, Bygone.id("copper_from_blasting_bystone_copper_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.7F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_COPPER_ORE.get()))
                 .save(output, Bygone.id("copper_from_smelting_byslate_copper_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.7F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_COPPER_ORE.get()))
                 .save(output, Bygone.id("copper_from_smelting_bystone_copper_ore"));
@@ -2335,26 +2335,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ingredient_1", has(BGBlocks.SHELLSTONE_BRICKS.get()))
                 .save(output, Bygone.id("cracked_shellstone_bricks"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.AMBER_SAND.get()), RecipeCategory.BUILDING_BLOCKS, Items.GLASS, 0.1F, 200)
-                .unlockedBy("has_ingredient_1", has(BGBlocks.AMBER_SAND.get()))
-                .save(output, Bygone.id("glass"));
-
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 1.0F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_GOLD_ORE.get()))
                 .save(output, Bygone.id("gold_from_blasting_byslate_gold_ore"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 1.0F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_GOLD_ORE.get()))
                 .save(output, Bygone.id("gold_from_blasting_bystone_gold_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 1.0F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_GOLD_ORE.get()))
                 .save(output, Bygone.id("gold_from_smelting_byslate_gold_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_GOLD_ORE.get()), RecipeCategory.MISC, Items.GOLD_INGOT, 1.0F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_GOLD_ORE.get()))
                 .save(output, Bygone.id("gold_from_smelting_bystone_gold_ore"));
@@ -2367,22 +2363,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ingredient_1", has(BGItems.GOLD_BIG_BEAK_ARMOR.get()))
                 .save(output, Bygone.id("gold_nugget_from_smelting"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSLATE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_IRON_ORE.get()))
                 .save(output, Bygone.id("iron_from_blasting_byslate_iron_ore"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.BYSTONE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 100)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_IRON_ORE.get()))
                 .save(output, Bygone.id("iron_from_blasting_bystone_iron_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSLATE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSLATE_IRON_ORE.get()))
                 .save(output, Bygone.id("iron_from_smelting_byslate_iron_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.BYSTONE_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 200)
                 .group("coal")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.BYSTONE_IRON_ORE.get()))
                 .save(output, Bygone.id("iron_from_smelting_bystone_iron_ore"));
@@ -2395,27 +2391,27 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ingredient_1", has(BGItems.IRON_BIG_BEAK_ARMOR.get()))
                 .save(output, Bygone.id("iron_nugget_from_smelting"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 1F, 100)
                 .group("lithoplasm")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.LITHINE_ORE.get()))
                 .save(output, Bygone.id("lithoplasm_from_blasting_lithine_ore"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.PLASMIC_LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 0.1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(BGBlocks.PLASMIC_LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 1F, 100)
                 .group("lithoplasm")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.PLASMIC_LITHINE_ORE.get()))
                 .save(output, Bygone.id("lithoplasm_from_blasting_plasmic_lithine_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 1F, 200)
                 .group("lithoplasm")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.LITHINE_ORE.get()))
                 .save(output, Bygone.id("lithoplasm_from_smelting_lithine_ore"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.PLASMIC_LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BGBlocks.PLASMIC_LITHINE_ORE.get()), RecipeCategory.MISC, BGItems.LITHOPLASM.get(), 1F, 200)
                 .group("lithoplasm")
                 .unlockedBy("has_ingredient_1", has(BGBlocks.PLASMIC_LITHINE_ORE.get()))
                 .save(output, Bygone.id("lithoplasm_from_smelting_plasmic_lithine_ore"));
 
-        miscSmelting(Ingredient.of(BGItems.LITHOPLASM.get()), BGItems.LITHOPLASMIC_POWDER.get(), 0.1F, 200)
+        miscSmelting(Ingredient.of(BGItems.LITHOPLASM.get()), BGItems.LITHOPLASMIC_POWDER.get(), 0.7F, 200)
                 .group("lithoplasm")
                 .unlockedBy("has_ingredient_1", has(BGItems.LITHOPLASM.get()))
                 .save(output, Bygone.id("lithoplasmic_powder_from_smelting_lithoplasm"));
