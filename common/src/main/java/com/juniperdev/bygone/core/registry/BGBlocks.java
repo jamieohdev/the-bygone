@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -31,9 +32,14 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
-import static net.minecraft.world.level.block.Blocks.DIRT;
-
 public class BGBlocks {
+    private static BlockBehaviour.StatePredicate ALWAYS = (state, level, pos) -> true;
+    private static BlockBehaviour.StateArgumentPredicate<EntityType<?>> ALWAYS_SPAWN = (state, level, pos, e) -> true;
+    private static BlockBehaviour.StatePredicate NEVER = (state, level, pos) -> false;
+    private static BlockBehaviour.StateArgumentPredicate<EntityType<?>> NEVER_SPAWN = (state, level, pos, e) -> false;
+
+
+
     /* ========= bystone ========= */
     public static final Supplier<Block> BYSTONE = register("bystone", () ->
         new Block(props(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN).strength(0.8F, 1.6F))
@@ -120,7 +126,7 @@ public class BGBlocks {
 
     /* --------- polished byslate --------- */
     public static final Supplier<Block> POLISHED_BYSLATE = register("polished_byslate", () ->
-        new Block(props(BYSLATE))
+        new Block(props(BYSLATE).sound(SoundType.POLISHED_DEEPSLATE))
     );
     public static final Supplier<Block> POLISHED_BYSLATE_STAIRS = register("polished_byslate_stairs", () ->
         new StairBlock(POLISHED_BYSLATE.get().defaultBlockState(), props(POLISHED_BYSLATE))
@@ -137,7 +143,7 @@ public class BGBlocks {
 
     /* --------- polished byslate brick --------- */
     public static final Supplier<Block> POLISHED_BYSLATE_BRICK = register("polished_byslate_bricks", () ->
-        new Block(props(POLISHED_BYSLATE))
+        new Block(props(POLISHED_BYSLATE).sound(SoundType.DEEPSLATE_BRICKS))
     );
     public static final Supplier<Block> POLISHED_BYSLATE_BRICK_STAIRS = register("polished_byslate_bricks_stairs", () ->
         new StairBlock(POLISHED_BYSLATE_BRICK.get().defaultBlockState(), props(POLISHED_BYSLATE_BRICK))
@@ -165,12 +171,171 @@ public class BGBlocks {
     public static final Supplier<Block> BYSLATE_GOLD_ORE = register("byslate_gold_ore", () ->
         new Block(props(BYSLATE_COAL_ORE))
     );
+    public static final Supplier<Block> LITHINE_ORE = register("lithine_ore", () ->
+        new LithineOreBlock(props(BYSLATE_COAL_ORE).randomTicks().lightLevel(lit(0, 9)))
+    );
+
+
+
+    /* ========= plasmic byslate ========= */
+    public static final Supplier<Block> PLASMIC_BYSLATE = register("plasmic_byslate", () ->
+        new Block(props(BYSLATE).mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.DEEPSLATE_TILES))
+    );
+    public static final Supplier<Block> PLASMIC_BYSLATE_STAIRS = register("plasmic_byslate_stairs", () ->
+        new StairBlock(PLASMIC_BYSLATE.get().defaultBlockState(), props(PLASMIC_BYSLATE))
+    );
+    public static final Supplier<Block> PLASMIC_BYSLATE_SLAB = register("plasmic_byslate_slab", () ->
+        new SlabBlock(props(PLASMIC_BYSLATE))
+    );
+    public static final Supplier<Block> PLASMIC_BYSLATE_WALL = register("plasmic_byslate_wall", () ->
+        new WallBlock(props(PLASMIC_BYSLATE).forceSolidOn())
+    );
+
+    /* --------- plasmic byslate brick --------- */
+    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS = register("plasmic_byslate_bricks", () ->
+        new Block(props(PLASMIC_BYSLATE).sound(SoundType.DEEPSLATE_BRICKS))
+    );
+    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS_STAIRS = register("plasmic_byslate_bricks_stairs", () ->
+        new StairBlock(PLASMIC_BYSLATE_BRICKS.get().defaultBlockState(), props(PLASMIC_BYSLATE_BRICKS))
+    );
+    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS_SLAB = register("plasmic_byslate_bricks_slab", () ->
+        new SlabBlock(props(PLASMIC_BYSLATE_BRICKS))
+    );
+    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS_WALL = register("plasmic_byslate_bricks_wall", () ->
+        new WallBlock(props(PLASMIC_BYSLATE_BRICKS).forceSolidOn())
+    );
+    public static final Supplier<Block> CHISELED_PLASMIC_BYSLATE_BRICKS = register("chiseled_plasmic_byslate_bricks", () ->
+        new Block(props(PLASMIC_BYSLATE_BRICKS))
+    );
+    public static final Supplier<Block> CRACKED_PLASMIC_BYSLATE_BRICKS = register("cracked_plasmic_byslate_bricks", () ->
+        new Block(props(PLASMIC_BYSLATE_BRICKS))
+    );
+
+    /* --------- glowing plasmic byslate brick --------- */
+    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS = register("glowing_plasmic_byslate_bricks", () ->
+        new Block(props(PLASMIC_BYSLATE_BRICKS).lightLevel(constant(3)))
+    );
+    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS_STAIRS = register("glowing_plasmic_byslate_bricks_stairs", () ->
+        new StairBlock(GLOWING_PLASMIC_BYSLATE_BRICKS.get().defaultBlockState(), props(GLOWING_PLASMIC_BYSLATE_BRICKS))
+    );
+    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS_SLAB = register("glowing_plasmic_byslate_bricks_slab", () ->
+        new SlabBlock(props(GLOWING_PLASMIC_BYSLATE_BRICKS))
+    );
+    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS_WALL = register("glowing_plasmic_byslate_bricks_wall", () ->
+        new WallBlock(props(GLOWING_PLASMIC_BYSLATE_BRICKS).forceSolidOn())
+    );
+    public static final Supplier<Block> GLOWING_CRACKED_PLASMIC_BYSLATE_BRICKS = register("glowing_cracked_plasmic_byslate_bricks", () ->
+        new Block(props(GLOWING_PLASMIC_BYSLATE_BRICKS))
+    );
+
+    /* --------- plasmic byslate ores --------- */
+    public static final Supplier<Block> PLASMIC_LITHINE_ORE = register("plasmic_lithine_ore", () ->
+        new LithineOreBlock(props(PLASMIC_BYSLATE).strength(4.5F, 3F).randomTicks().lightLevel(lit(0, 9)))
+    );
+
+
+
+    /* ========= claystone ========= */
+    public static final Supplier<Block> CLAYSTONE = register("claystone", () ->
+        new Block(props(Blocks.CLAY).mapColor(MapColor.DIRT).instrument(NoteBlockInstrument.BASEDRUM))
+    );
+    public static final Supplier<Block> COARSE_CLAYSTONE = register("coarse_claystone", () ->
+        new Block(props(CLAYSTONE))
+    );
+    public static final Supplier<Block> CLAYSTONE_FARMLAND = register("claystone_farmland", () ->
+        new ClaystoneFarmlandBlock(props(CLAYSTONE).randomTicks().isViewBlocking(ALWAYS).isSuffocating(ALWAYS))
+    );
+    public static final Supplier<Block> SUSPICIOUS_CLAYSTONE = register("suspicious_claystone", () ->
+        new BrushableBlock(CLAYSTONE.get(), SoundEvents.BRUSH_GRAVEL, SoundEvents.BRUSH_GRAVEL_COMPLETED,
+                props(CLAYSTONE).strength(0.25F).sound(SoundType.SUSPICIOUS_GRAVEL).pushReaction(PushReaction.DESTROY))
+    );
+
+    /* --------- claystone bricks --------- */
+    public static final Supplier<Block> CLAYSTONE_BRICKS = register("claystone_bricks", () ->
+        new Block(props(Blocks.PACKED_MUD))
+    );
+    public static final Supplier<Block> CLAYSTONE_BRICKS_STAIRS = register("claystone_bricks_stairs", () ->
+        new StairBlock(CLAYSTONE_BRICKS.get().defaultBlockState(), props(CLAYSTONE_BRICKS))
+    );
+    public static final Supplier<Block> CLAYSTONE_BRICKS_SLAB = register("claystone_bricks_slab", () ->
+        new SlabBlock(props(CLAYSTONE_BRICKS))
+    );
+    public static final Supplier<Block> CLAYSTONE_BRICKS_WALL = register("claystone_bricks_wall", () ->
+        new WallBlock(props(CLAYSTONE_BRICKS).forceSolidOn())
+    );
+
+    /* --------- mossy claystone --------- */
+    public static final Supplier<Block> MOSSY_CLAYSTONE = register("mossy_claystone", () ->
+        new MossyClaystoneBlock(props(Blocks.GRASS_BLOCK).strength(0.7F).instrument(NoteBlockInstrument.BASEDRUM))
+    );
+    public static final Supplier<Block> MOSSY_CLAYSTONE_PATH = register("mossy_claystone_path", () ->
+        new ClaystonePathBlock(props(MOSSY_CLAYSTONE).sound(SoundType.MUD))
+    );
+
+    /* --------- alpha mossy claystone --------- */
+    public static final Supplier<Block> ALPHA_MOSSY_CLAYSTONE = register("alpha_mossy_claystone", () ->
+        new MossyClaystoneBlock(props(MOSSY_CLAYSTONE))
+    );
+    public static final Supplier<Block> ALPHA_MOSSY_CLAYSTONE_PATH = register("alpha_mossy_claystone_path", () ->
+        new ClaystonePathBlock(props(ALPHA_MOSSY_CLAYSTONE).sound(SoundType.MUD))
+    );
+
+    /* --------- terraclaystone --------- */
+    public static final Supplier<Block> TERRACLAYSTONE = register("terraclaystone", () ->
+        new Block(props(Blocks.PACKED_MUD))
+    );
+    public static final Supplier<Block> TERRACLAYSTONE_STAIRS = register("terraclaystone_stairs", () ->
+        new StairBlock(TERRACLAYSTONE.get().defaultBlockState(), props(TERRACLAYSTONE))
+    );
+    public static final Supplier<Block> TERRACLAYSTONE_SLAB = register("terraclaystone_slab", () ->
+        new SlabBlock(props(TERRACLAYSTONE))
+    );
+    public static final Supplier<Block> TERRACLAYSTONE_WALL = register("terraclaystone_wall", () ->
+        new WallBlock(props(TERRACLAYSTONE).forceSolidOn())
+    );
+    public static final Supplier<Block> CHISELED_TERRACLAYSTONE = register("chiseled_terraclaystone", () ->
+        new Block(props(TERRACLAYSTONE))
+    );
+
+    /* --------- terraclaystone bricks --------- */
+    public static final Supplier<Block> TERRACLAYSTONE_BRICKS = register("terraclaystone_bricks", () ->
+        new Block(props(Blocks.MUD_BRICKS))
+    );
+    public static final Supplier<Block> TERRACLAYSTONE_BRICKS_STAIRS = register("terraclaystone_bricks_stairs", () ->
+        new StairBlock(TERRACLAYSTONE_BRICKS.get().defaultBlockState(), props(TERRACLAYSTONE_BRICKS))
+    );
+    public static final Supplier<Block> TERRACLAYSTONE_BRICKS_SLAB = register("terraclaystone_bricks_slab", () ->
+        new SlabBlock(props(TERRACLAYSTONE_BRICKS))
+    );
+    public static final Supplier<Block> TERRACLAYSTONE_BRICKS_WALL = register("terraclaystone_bricks_wall", () ->
+        new WallBlock(props(TERRACLAYSTONE_BRICKS).forceSolidOn())
+    );
+
+    /* --------- embedded terraclaystone --------- */
+    public static final Supplier<Block> EMBEDDED_TERRACLAYSTONE = register("embedded_terraclaystone", () ->
+        new Block(props(TERRACLAYSTONE).strength(1.4F))
+    );
+    public static final Supplier<Block> EMBEDDED_TERRACLAYSTONE_BRICKS = register("embedded_terraclaystone_bricks", () ->
+        new Block(props(TERRACLAYSTONE_BRICKS).strength(1.4F))
+    );
+    public static final Supplier<Block> EMBEDDED_CHISELED_TERRACLAYSTONE = register("embedded_chiseled_terraclaystone", () ->
+        new Block(props(CHISELED_TERRACLAYSTONE).strength(1.4F))
+    );
+
+
+
+
+    /* ========= amber sand ========= */
+
+
+
+    /* ========= shellsand ========= */
 
 
 
     /* ========= glow concrete ========= */
     public static final Supplier<Block> WHITE_GLOW_CONCRETE = register("white_glow_concrete", () ->
-        new Block(props(Blocks.WHITE_CONCRETE).lightLevel(state -> 14))
+        new Block(props(Blocks.WHITE_CONCRETE).lightLevel(constant(14)))
     );
     public static final Supplier<Block> ORANGE_GLOW_CONCRETE = register("orange_glow_concrete", () ->
         new Block(props(WHITE_GLOW_CONCRETE).mapColor(DyeColor.ORANGE))
@@ -220,7 +385,7 @@ public class BGBlocks {
 
     /* --------- glow concrete powder --------- */
     public static final Supplier<Block> WHITE_GLOW_CONCRETE_POWDER = register("white_glow_concrete_powder", () ->
-        new ConcretePowderBlock(WHITE_GLOW_CONCRETE.get(), props(Blocks.WHITE_CONCRETE_POWDER).lightLevel(state -> 14))
+        new ConcretePowderBlock(WHITE_GLOW_CONCRETE.get(), props(Blocks.WHITE_CONCRETE_POWDER).lightLevel(constant(14)))
     );
     public static final Supplier<Block> ORANGE_GLOW_CONCRETE_POWDER = register("orange_glow_concrete_powder", () ->
         new ConcretePowderBlock(ORANGE_GLOW_CONCRETE.get(), props(WHITE_GLOW_CONCRETE_POWDER).mapColor(DyeColor.ORANGE))
@@ -314,10 +479,10 @@ public class BGBlocks {
                             .strength(0.001F)
                             .sound(SoundType.WOOL)
                             .noOcclusion()
-                            .isValidSpawn(Blocks::never)
-                            .isRedstoneConductor(Blocks::never)
-                            .isSuffocating(Blocks::never)
-                            .isViewBlocking(Blocks::never))
+                            .isValidSpawn(NEVER_SPAWN)
+                            .isRedstoneConductor(NEVER)
+                            .isSuffocating(NEVER)
+                            .isViewBlocking(NEVER))
     );
     public static final Supplier<Block> TALL_GRASS = registerBlockWithoutBlockItem(
             "tall_grass", () -> new UpsidedownTallPlantBlock(BlockBehaviour.Properties.of()
@@ -549,126 +714,6 @@ public class BGBlocks {
                             .pushReaction(PushReaction.DESTROY)
             )
     );
-    public static final Supplier<Block> CLAYSTONE = registerBlock(
-            "claystone",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD))
-    );
-    public static final Supplier<Block> COARSE_CLAYSTONE = registerBlock(
-            "coarse_claystone",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD))
-    );
-    public static final Supplier<Block> CLAYSTONE_BRICKS = registerBlock(
-            "claystone_bricks",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD))
-    );
-    public static final Supplier<Block> CLAYSTONE_BRICKS_STAIRS = registerBlock(
-            "claystone_bricks_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.CLAYSTONE_BRICKS.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(BGBlocks.CLAYSTONE_BRICKS.get()).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> CLAYSTONE_BRICKS_SLAB = registerBlock(
-            "claystone_bricks_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.CLAYSTONE_BRICKS.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> CLAYSTONE_BRICKS_WALL = registerBlock(
-            "claystone_bricks_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.CLAYSTONE_BRICKS.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> MOSSY_CLAYSTONE = registerBlock(
-            "mossy_claystone",
-            () -> new MossyClaystoneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GRASS)
-                    .randomTicks()
-                    .strength(0.6F)
-                    .sound(SoundType.GRASS))
-    );
-
-    public static final Supplier<Block> CHISELED_TERRACLAYSTONE = registerBlock(
-            "chiseled_terraclaystone",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD)));
-    public static final Supplier<Block> EMBEDDED_CHISELED_TERRACLAYSTONE = registerBlock(
-            "embedded_chiseled_terraclaystone",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD)));
-    public static final Supplier<Block> EMBEDDED_TERRACLAYSTONE = registerBlock(
-            "embedded_terraclaystone",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD)));
-    public static final Supplier<Block> EMBEDDED_TERRACLAYSTONE_BRICKS = registerBlock(
-            "embedded_terraclaystone_bricks",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD)));
-
-    public static final Supplier<Block> TERRACLAYSTONE = registerBlock(
-            "terraclaystone",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD)));
-    public static final Supplier<Block> TERRACLAYSTONE_STAIRS = registerBlock(
-            "terraclaystone_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.TERRACLAYSTONE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> TERRACLAYSTONE_SLAB = registerBlock(
-            "terraclaystone_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.TERRACLAYSTONE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> TERRACLAYSTONE_WALL = registerBlock(
-            "terraclaystone_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.TERRACLAYSTONE.get()).strength(2.0f))
-    );
-
-    public static final Supplier<Block> TERRACLAYSTONE_BRICKS = registerBlock(
-            "terraclaystone_bricks",
-            () -> new Block(BlockBehaviour.Properties.ofLegacyCopy(DIRT)
-                    .strength(1.0F, 3.0F)
-                    .sound(SoundType.PACKED_MUD)));
-    public static final Supplier<Block> TERRACLAYSTONE_BRICKS_STAIRS = registerBlock(
-            "terraclaystone_bricks_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.TERRACLAYSTONE_BRICKS.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> TERRACLAYSTONE_BRICKS_SLAB = registerBlock(
-            "terraclaystone_bricks_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.TERRACLAYSTONE_BRICKS.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> TERRACLAYSTONE_BRICKS_WALL = registerBlock(
-            "terraclaystone_bricks_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.TERRACLAYSTONE_BRICKS.get()).strength(2.0f))
-    );
-
-    public static final Supplier<Block> MOSSY_CLAYSTONE_PATH = registerBlock(
-            "mossy_claystone_path",
-            () -> new ClaystonePathBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GRASS)
-                    .randomTicks()
-                    .strength(0.6F)
-                    .sound(SoundType.MUD)));
-
-    public static final Supplier<Block> ALPHA_MOSSY_CLAYSTONE_PATH = registerBlock(
-            "alpha_mossy_claystone_path",
-            () -> new ClaystonePathBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GRASS)
-                    .randomTicks()
-                    .strength(0.6F)
-                    .sound(SoundType.MUD)));
 
     public static final Supplier<Block> ANCIENT_ROOTS = registerBlock(
             "ancient_roots", () ->
@@ -678,8 +723,8 @@ public class BGBlocks {
                             .strength(0.7F)
                             .sound(SoundType.MANGROVE_ROOTS)
                             .noOcclusion()
-                            .isSuffocating(Blocks::never)
-                            .isViewBlocking(Blocks::never)
+                            .isSuffocating(NEVER)
+                            .isViewBlocking(NEVER)
                             .noOcclusion()
                             .ignitedByLava())
     );
@@ -828,14 +873,6 @@ public class BGBlocks {
                             .strength(0.1F)
                             .sound(SoundType.MOSS)
                             .pushReaction(PushReaction.DESTROY))
-    );
-    public static final Supplier<Block> ALPHA_MOSSY_CLAYSTONE = registerBlock(
-            "alpha_mossy_claystone",
-            () -> new MossyClaystoneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GRASS)
-                    .randomTicks()
-                    .strength(0.6F)
-                    .sound(SoundType.GRASS))
     );
     public static final Supplier<Block> BLUE_ALGAE = registerBlock(
             "blue_algae", () -> new BlueAlgueBlock(
@@ -1602,10 +1639,10 @@ public class BGBlocks {
                             .strength(1.0F)
                             .sound(SoundType.GLASS)
                             .noOcclusion()
-                            .isValidSpawn(Blocks::never)
-                            .isRedstoneConductor(Blocks::never)
-                            .isSuffocating(Blocks::never)
-                            .isViewBlocking(Blocks::never)
+                            .isValidSpawn(NEVER_SPAWN)
+                            .isRedstoneConductor(NEVER)
+                            .isSuffocating(NEVER)
+                            .isViewBlocking(NEVER)
                             .lightLevel((state) -> 4))
     );
     public static final Supplier<Block> AMBER_BRICKS = registerBlock(
@@ -1693,7 +1730,7 @@ public class BGBlocks {
                     .dynamicShape()
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.DESTROY)
-                    .isRedstoneConductor(Blocks::never))
+                    .isRedstoneConductor(NEVER))
     );
     public static final Supplier<Block> CREOSOTE = registerBlock(
             "creosote", () -> new CreosoteBlock(BlockBehaviour.Properties.of()
@@ -1716,11 +1753,6 @@ public class BGBlocks {
                     .ignitedByLava()
                     .pushReaction(PushReaction.DESTROY)
                     .lightLevel((state) -> 5))
-    );
-    public static final Supplier<Block> CLAYSTONE_FARMLAND = registerBlock(
-            "claystone_farmland", () -> new ClaystoneFarmlandBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.DIRT).randomTicks().strength(0.6F).sound(SoundType.GRAVEL)
-                    .isViewBlocking(Blocks::always).isSuffocating(Blocks::always))
     );
 
     // Farming / Agriculture blocksets
@@ -2169,37 +2201,6 @@ public class BGBlocks {
     public static final Supplier<Block> TARNISHED_VERDIGRIS_COG = registerVerdigrisCog(BaseVerdigrisCogBlock.VerdigrisStage.TARNISHED);
     public static final Supplier<Block> PRISTINE_VERDIGRIS_COG = registerVerdigrisCog(BaseVerdigrisCogBlock.VerdigrisStage.PRISTINE);
 
-    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS = registerBlock(
-            "glowing_plasmic_byslate_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .lightLevel(state -> 3)
-                            .sound(SoundType.DEEPSLATE_TILES))
-    );
-    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS_STAIRS = registerBlock(
-            "glowing_plasmic_byslate_bricks_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.GLOWING_PLASMIC_BYSLATE_BRICKS.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                                    .lightLevel(state -> 3)
-                    )
-    );
-    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS_SLAB = registerBlock(
-            "glowing_plasmic_byslate_bricks_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.GLOWING_PLASMIC_BYSLATE_BRICKS.get())
-                            .strength(2.0f)
-                            .lightLevel(state -> 3))
-    );
-    public static final Supplier<Block> GLOWING_PLASMIC_BYSLATE_BRICKS_WALL = registerBlock(
-            "glowing_plasmic_byslate_bricks_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.GLOWING_PLASMIC_BYSLATE_BRICKS.get())
-                            .strength(2.0f)
-                            .lightLevel(state -> 3))
-    );
-
     public static final Supplier<Block>  LITHO = registerBlockWithoutBlockItem(
             "litho", () ->
             new LithoFluidBlock(
@@ -2213,7 +2214,7 @@ public class BGBlocks {
                             .pushReaction(PushReaction.DESTROY)
                             .noLootTable()
                             .liquid()
-                            .emissiveRendering(Blocks::always)
+                            .emissiveRendering(ALWAYS)
                             .sound(SoundType.EMPTY)
             )
     );
@@ -2233,116 +2234,14 @@ public class BGBlocks {
                             .sound(SoundType.SAND))
     );
 
-    public static final Supplier<Block> PLASMIC_BYSLATE= registerBlock(
-            "plasmic_byslate", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE_TILES))
-    );
-    public static final Supplier<Block> PLASMIC_BYSLATE_STAIRS = registerBlock(
-            "plasmic_byslate_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.PLASMIC_BYSLATE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> PLASMIC_BYSLATE_SLAB = registerBlock(
-            "plasmic_byslate_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.PLASMIC_BYSLATE.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> PLASMIC_BYSLATE_WALL = registerBlock(
-            "plasmic_byslate_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.PLASMIC_BYSLATE.get())
-                            .strength(2.0f))
-    );
 
-    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS= registerBlock(
-            "plasmic_byslate_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE_TILES))
-    );
-    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS_STAIRS = registerBlock(
-            "plasmic_byslate_bricks_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.PLASMIC_BYSLATE_BRICKS.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS_SLAB = registerBlock(
-            "plasmic_byslate_bricks_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.PLASMIC_BYSLATE_BRICKS.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> PLASMIC_BYSLATE_BRICKS_WALL = registerBlock(
-            "plasmic_byslate_bricks_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.PLASMIC_BYSLATE_BRICKS.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> CHISELED_PLASMIC_BYSLATE_BRICKS= registerBlock(
-            "chiseled_plasmic_byslate_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE_TILES))
-    );
-    public static final Supplier<Block> CRACKED_PLASMIC_BYSLATE_BRICKS= registerBlock(
-            "cracked_plasmic_byslate_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE_TILES))
-    );
-    public static final Supplier<Block> GLOWING_CRACKED_PLASMIC_BYSLATE_BRICKS= registerBlock(
-            "glowing_cracked_plasmic_byslate_bricks", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .lightLevel(state -> 2)
-                            .strength(3.0F, 6.0F)
-                            .sound(SoundType.DEEPSLATE_TILES))
-    );
-
-
-    public static final Supplier<Block> LITHINE_ORE = registerBlock(
-            "lithine_ore", () ->
-                    new LithineOreBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .randomTicks()
-                            .lightLevel(litBlockEmission(9))
-                            .strength(3.0F, 3.0F))
-    );
-    public static final Supplier<Block> PLASMIC_LITHINE_ORE = registerBlock(
-            "plasmic_lithine_ore", () ->
-                    new LithineOreBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.STONE)
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .randomTicks()
-                            .lightLevel(litBlockEmission(9))
-                            .strength(3.0F, 3.0F))
-    );
     public static final Supplier<Block> LITHINE_LAMP = registerBlock(
             "lithine_lamp", () ->
                     new LithineLampBlock(BlockBehaviour.Properties.of()
                         .lightLevel(LithineLampBlock.lithineLampValue())
                         .strength(0.3F)
                         .sound(SoundType.GLASS)
-                        .isValidSpawn(Blocks::always))
+                        .isValidSpawn(ALWAYS_SPAWN))
     );
     public static final Supplier<Block> SABLE_SAPLING = registerBlock(
             "sable_sapling",
@@ -2649,15 +2548,6 @@ public class BGBlocks {
                             .strength(0.5F)
                             .sound(SoundType.GRAVEL))
     );
-    public static final Supplier<Block> SUSPICIOUS_CLAYSTONE = registerBlock(
-            "suspicious_claystone", () -> new BrushableBlock(
-                    CLAYSTONE.get(),
-                    SoundEvents.BRUSH_GRAVEL,
-                    SoundEvents.BRUSH_GRAVEL_COMPLETED,
-                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.SNARE)
-                            .strength(0.25F).sound(SoundType.SUSPICIOUS_GRAVEL).pushReaction(PushReaction.DESTROY)
-            )
-    );
     public static final Supplier<Block> ANCIENT_DOGU = registerBlock(
             "ancient_dogu", () ->
                     new DoguBlock(BlockBehaviour.Properties.of()
@@ -2816,6 +2706,13 @@ public class BGBlocks {
     }
     private static BlockBehaviour.Properties props(Supplier<Block> block){
         return props(block.get());
+    }
+
+    private static ToIntFunction<BlockState> constant(int i){
+        return (BlockState state) -> i;
+    }
+    private static ToIntFunction<BlockState> lit(int off, int on){
+        return (BlockState state) -> state.getValue(BlockStateProperties.LIT) ? on : off;
     }
 
     public static void init() {
