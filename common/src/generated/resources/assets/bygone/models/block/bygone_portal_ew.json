@@ -1,0 +1,40 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#portal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#portal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        4,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "bygone:block/bygone_portal",
+    "portal": "bygone:block/bygone_portal"
+  }
+}

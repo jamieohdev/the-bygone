@@ -7,3 +7,4 @@
 # These are Windows script files and should use crlf
 *.bat           text eol=crlf
 
+/common/src/main/java/com/juniperdev/bygone/common/block/GumboPotBlock.java text eol=lf

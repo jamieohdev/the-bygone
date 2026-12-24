@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "bygone:block/black_amphora",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "bygone:block/black_amphora"
+    },
+    "facing=south": {
+      "model": "bygone:block/black_amphora",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bygone:block/black_amphora",
+      "y": 270
+    }
+  }
+}

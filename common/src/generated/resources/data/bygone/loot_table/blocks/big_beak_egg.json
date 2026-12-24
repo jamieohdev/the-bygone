@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "bygone:big_beak_egg",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "variant"
+              ]
+            }
+          ],
+          "name": "bygone:big_beak_egg"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

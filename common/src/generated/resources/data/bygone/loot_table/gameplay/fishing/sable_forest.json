@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bygone:coelacanth",
+          "weight": 70
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/sable_forest_junk",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/sable_forest_treasure",
+          "weight": 5
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

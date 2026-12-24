@@ -1,6 +1,7 @@
 plugins{ alias libs.plugins.neoforge.moddev }
 repositories{
     maven{ url = 'https://api.modrinth.com/maven' }
+    maven{ url = 'https://maven.ryanhcode.dev/releases' }
 }
 
 base{ archivesName = "${project.modid}-${project.name}-${libs.versions.minecraft.get()}" }
@@ -21,7 +22,7 @@ neoForge{
 
     runs{
         configureEach{
-            ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})"
         }
         client{ client() }
         server{ server() }
@@ -42,6 +43,9 @@ configurations{
 }
 
 tasks.named('runData'){
+    def inputsDir = rootProject.file('common/src/datagen')
+    inputs.dir inputsDir
+    systemProperty 'bygone.datagen.input', inputsDir.absolutePath
     mustRunAfter ':fabric:runDatagen'
 }
 dependencies{
@@ -50,12 +54,15 @@ dependencies{
     implementation libs.neoforge.jinxedlib
     implementation libs.neoforge.lithostitched
     implementation libs.neoforge.moredfs
+    implementation libs.neoforge.sable.companion
 
     jarJar libs.neoforge.moredfs
+    jarJar libs.neoforge.sable.companion
 }
 
 def properties = providers.gradlePropertiesPrefixedBy('').get()
 processResources{
+    inputs.properties properties
     filesMatching(['META-INF/neoforge.mods.toml']){
         expand properties
     }

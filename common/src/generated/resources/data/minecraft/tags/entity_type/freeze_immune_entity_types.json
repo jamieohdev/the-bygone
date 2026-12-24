@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "bygone:wraith",
+    "minecraft:stray",
+    "minecraft:polar_bear",
+    "minecraft:snow_golem",
+    "minecraft:wither",
+    "bygone:geist",
+    "bygone:reaver",
+    "bygone:wallow",
+    "bygone:haunt",
+    "bygone:mourn",
+    "bygone:whisper",
+    "bygone:scare"
+  ]
+}

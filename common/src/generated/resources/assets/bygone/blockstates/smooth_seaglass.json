@@ -1,0 +1,109 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_all"
+      }
+    },
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_up",
+        "uvlock": false
+      },
+      "when": {
+        "OR": [
+          {
+            "up": "other"
+          },
+          {
+            "up": "water"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_down",
+        "uvlock": false
+      },
+      "when": {
+        "OR": [
+          {
+            "down": "other"
+          },
+          {
+            "down": "water"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_right",
+        "uvlock": false,
+        "y": 0
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "other"
+          },
+          {
+            "east": "water"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_left",
+        "uvlock": false,
+        "y": 0
+      },
+      "when": {
+        "OR": [
+          {
+            "west": "other"
+          },
+          {
+            "west": "water"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_left",
+        "uvlock": false,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "other"
+          },
+          {
+            "north": "water"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "bygone:block/smooth_seaglass_right",
+        "uvlock": false,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "south": "other"
+          },
+          {
+            "south": "water"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bygone:coelacanth",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:ancient_vines",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lily_pad",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/ancient_forest_junk",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/ancient_forest_treasure",
+          "weight": 5
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

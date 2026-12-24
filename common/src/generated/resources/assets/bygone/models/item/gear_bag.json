@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "overrides": [
+    {
+      "model": "bygone:item/gear_bag_filled",
+      "predicate": {
+        "bygone:filled": 1.0E-7
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "bygone:item/gear_bag_open"
+  }
+}

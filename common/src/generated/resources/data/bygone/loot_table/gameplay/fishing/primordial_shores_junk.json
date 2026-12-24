@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:malachite"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:shellsand"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:crinoid"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:seagrass"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "ambientocclusion": false,
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        -135,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.55,
+            0,
+            15.75,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.55,
+            0,
+            15.75,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.55,
+            0,
+            15.75,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#plaga_side",
+          "uv": [
+            15.75,
+            0,
+            8.55,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.55,
+            0,
+            15.75,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.55,
+            0,
+            15.75,
+            8
+          ]
+        }
+      },
+      "from": [
+        7,
+        0,
+        5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15,
+          8,
+          11
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        21.4,
+        16,
+        5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.8,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.8,
+            0,
+            16,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.8,
+            0,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.8,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#plaga_side",
+          "uv": [
+            8.8,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#plaga_side",
+          "uv": [
+            16,
+            0,
+            8.8,
+            8
+          ]
+        }
+      },
+      "from": [
+        6.5,
+        0,
+        -9.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          14.5,
+          8,
+          -3.5
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        6.5,
+        16,
+        4.9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#plaga_side",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#plaga_side",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#plaga_side",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#plaga_side",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#plaga_side",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#plaga_side",
+          "uv": [
+            8,
+            0,
+            0,
+            9
+          ]
+        }
+      },
+      "from": [
+        8,
+        -2,
+        0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7,
+          -2,
+          0
+        ]
+      },
+      "to": [
+        8,
+        16,
+        16
+      ]
+    }
+  ],
+  "format_version": "1.9.0",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "particle": "bygone:block/plaga_side",
+    "plaga_side": "bygone:block/plaga_side"
+  }
+}

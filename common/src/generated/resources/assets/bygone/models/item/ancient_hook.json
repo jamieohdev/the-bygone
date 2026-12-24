@@ -1,0 +1,14 @@
+{
+  "parent": "item/handheld_rod",
+  "overrides": [
+    {
+      "model": "bygone:item/ancient_hook_cast",
+      "predicate": {
+        "bygone:cast": 1
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "bygone:item/ancient_hook"
+  }
+}

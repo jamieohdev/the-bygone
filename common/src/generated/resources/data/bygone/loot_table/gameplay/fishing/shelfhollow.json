@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bygone:coelacanth",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brown_mushroom",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_mushroom",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/shelfhollow_junk",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/shelfhollow_treasure",
+          "weight": 5
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

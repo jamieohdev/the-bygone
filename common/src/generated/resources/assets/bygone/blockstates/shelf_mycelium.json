@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "bygone:block/shelf_mycelium"
+      }
+    ],
+    "snowy=true": {
+      "model": "bygone:block/shelf_mycelium"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "bygone:cobbled_bystone_slab",
+    "bygone:cobbled_byslate_slab",
+    "bygone:ancient_slab",
+    "bygone:sable_slab",
+    "bygone:malachite_slab",
+    "bygone:malachite_tile_slab",
+    "bygone:polished_bystone_bricks_slab",
+    "bygone:polished_bystone_slab",
+    "bygone:polished_byslate_bricks_slab",
+    "bygone:polished_byslate_slab",
+    "bygone:amber_sandstone_slab",
+    "bygone:cut_amber_sandstone_slab",
+    "bygone:smooth_amber_sandstone_slab",
+    "bygone:shellstone_slab",
+    "bygone:shellstone_bricks_slab",
+    "bygone:terraclaystone_slab",
+    "bygone:terraclaystone_bricks_slab"
+  ]
+}

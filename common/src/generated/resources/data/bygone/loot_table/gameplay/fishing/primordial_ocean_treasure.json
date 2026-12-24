@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bygone:rugosa_coral"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:tabulata_coral"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:pillar_coral"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:breath_pod"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:lithine_ore"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:nautilus_shell"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

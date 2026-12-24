@@ -80,10 +80,7 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 8
-      }
-    ],
-    "misc": [],
-    "monster": [
+      },
       {
         "type": "bygone:big_beak",
         "maxCount": 4,
@@ -91,6 +88,8 @@
         "weight": 15
       }
     ],
+    "misc": [],
+    "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

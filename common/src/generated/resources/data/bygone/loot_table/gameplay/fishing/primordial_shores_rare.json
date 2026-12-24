@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bygone:coelacanth",
+          "weight": 85
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/primordial_shores_treasure",
+          "weight": 15
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

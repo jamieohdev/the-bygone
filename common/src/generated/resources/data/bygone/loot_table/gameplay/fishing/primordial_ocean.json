@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bygone:coelacanth",
+          "weight": 85
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:primordial_fish",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:kelp",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:glow_chitin"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bygone:breath_pod"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/primordial_ocean_junk",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "bygone:gameplay/fishing/primordial_ocean_treasure",
+          "weight": 5
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

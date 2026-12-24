@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "bygone:malachite_tile_wall",
+    "bygone:malachite_wall",
+    "bygone:cobbled_byslate_wall",
+    "bygone:cobbled_bystone_wall",
+    "bygone:orange_fungal_wall",
+    "bygone:pink_fungal_wall",
+    "bygone:purple_fungal_wall",
+    "bygone:claystone_bricks_wall",
+    "bygone:polished_bystone_bricks_wall",
+    "bygone:polished_bystone_wall",
+    "bygone:polished_byslate_bricks_wall",
+    "bygone:polished_byslate_wall",
+    "bygone:amber_sandstone_wall",
+    "bygone:sable_mossy_byslate_wall",
+    "bygone:shellstone_wall",
+    "bygone:shellstone_bricks_wall",
+    "bygone:glowing_plasmic_byslate_bricks_wall",
+    "bygone:plasmic_byslate_bricks_wall",
+    "bygone:plasmic_byslate_wall",
+    "bygone:terraclaystone_bricks_wall",
+    "bygone:terraclaystone_wall"
+  ]
+}

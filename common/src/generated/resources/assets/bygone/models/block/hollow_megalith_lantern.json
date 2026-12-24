@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "bottom": "bygone:block/megalith_block_bottom",
+    "front": "bygone:block/hollow_megalith_lantern",
+    "side": "bygone:block/megalith_block_side",
+    "top": "bygone:block/megalith_block_top"
+  }
+}

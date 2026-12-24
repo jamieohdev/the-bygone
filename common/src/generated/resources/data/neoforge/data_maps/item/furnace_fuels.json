@@ -1,0 +1,121 @@
+{
+  "values": {
+    "bygone:alpha_moss_block": {
+      "burn_time": 60
+    },
+    "bygone:alpha_moss_carpet": {
+      "burn_time": 30
+    },
+    "bygone:ancient_button": {
+      "burn_time": 100
+    },
+    "bygone:ancient_door": {
+      "burn_time": 200
+    },
+    "bygone:ancient_fence": {
+      "burn_time": 300
+    },
+    "bygone:ancient_fence_gate": {
+      "burn_time": 300
+    },
+    "bygone:ancient_log": {
+      "burn_time": 300
+    },
+    "bygone:ancient_planks": {
+      "burn_time": 300
+    },
+    "bygone:ancient_pressure_plate": {
+      "burn_time": 300
+    },
+    "bygone:ancient_roots": {
+      "burn_time": 50
+    },
+    "bygone:ancient_sapling": {
+      "burn_time": 300
+    },
+    "bygone:ancient_slab": {
+      "burn_time": 150
+    },
+    "bygone:ancient_stairs": {
+      "burn_time": 300
+    },
+    "bygone:ancient_trapdoor": {
+      "burn_time": 300
+    },
+    "bygone:ancient_wood": {
+      "burn_time": 300
+    },
+    "bygone:belladonna": {
+      "burn_time": 50
+    },
+    "bygone:big_whirliweed": {
+      "burn_time": 125
+    },
+    "bygone:charnia": {
+      "burn_time": 50
+    },
+    "bygone:coleus": {
+      "burn_time": 50
+    },
+    "bygone:lime_sagaria": {
+      "burn_time": 50
+    },
+    "bygone:montsechia": {
+      "burn_time": 50
+    },
+    "bygone:pink_sagaria": {
+      "burn_time": 50
+    },
+    "bygone:purple_sagaria": {
+      "burn_time": 50
+    },
+    "bygone:rafflesia": {
+      "burn_time": 500
+    },
+    "bygone:sable_button": {
+      "burn_time": 100
+    },
+    "bygone:sable_door": {
+      "burn_time": 200
+    },
+    "bygone:sable_fence": {
+      "burn_time": 300
+    },
+    "bygone:sable_fence_gate": {
+      "burn_time": 300
+    },
+    "bygone:sable_log": {
+      "burn_time": 300
+    },
+    "bygone:sable_planks": {
+      "burn_time": 300
+    },
+    "bygone:sable_pressure_plate": {
+      "burn_time": 300
+    },
+    "bygone:sable_sapling": {
+      "burn_time": 300
+    },
+    "bygone:sable_slab": {
+      "burn_time": 150
+    },
+    "bygone:sable_stairs": {
+      "burn_time": 300
+    },
+    "bygone:sable_trapdoor": {
+      "burn_time": 300
+    },
+    "bygone:sable_wood": {
+      "burn_time": 300
+    },
+    "bygone:under_grass": {
+      "burn_time": 300
+    },
+    "bygone:whirliweed": {
+      "burn_time": 75
+    },
+    "bygone:yellow_sagaria": {
+      "burn_time": 50
+    }
+  }
+}

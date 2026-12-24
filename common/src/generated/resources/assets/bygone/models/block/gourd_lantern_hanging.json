@@ -1,0 +1,87 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#0",
+          "uv": [
+            12,
+            0,
+            8,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            4,
+            12,
+            0,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      },
+      "from": [
+        4,
+        8,
+        4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          4,
+          8,
+          4
+        ]
+      },
+      "to": [
+        12,
+        16,
+        12
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "bygone:block/gourd_lantern",
+    "1": "bygone:block/gourd_lantern",
+    "particle": "bygone:block/gourd_lantern"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "bygone:block/malachite_chiseled_bottom",
-    "side": "bygone:block/malachite_chiseled",
-    "top": "bygone:block/malachite_chiseled_top"
-  }
-}

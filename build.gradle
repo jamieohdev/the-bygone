@@ -5,6 +5,6 @@ plugins{
 
 tasks.register('runDatagen'){
     group = 'datagen'
-    description = 'Generates shared recipes and advancements with both loaders.'
+    description = 'Generates shared data and assets with both loaders.'
     dependsOn ':fabric:runDatagen', ':neoforge:runData'
 }

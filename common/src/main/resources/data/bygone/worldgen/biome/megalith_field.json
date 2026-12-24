@@ -95,16 +95,16 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 8
+      },
+      {
+        "type": "bygone:mooboo",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 2
       }
     ],
     "misc": [],
     "monster": [
-      {
-        "type": "bygone:mooboo",
-        "maxCount": 10,
-        "minCount": 5,
-        "weight": 2
-      },
       {
         "type": "bygone:lithy",
         "maxCount": 1,

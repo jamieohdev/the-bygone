@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.jamiedev.bygone.core.mixin",
+  "package": "com.juniperdev.bygone.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "InterAttachmentMixinFabric",

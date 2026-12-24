@@ -104,18 +104,18 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 8
+      },
+      {
+        "type": "bygone:mooboo",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 9
       }
     ],
     "misc": [],
     "monster": [
       {
         "type": "bygone:wallow",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 9
-      },
-      {
-        "type": "bygone:mooboo",
         "maxCount": 1,
         "minCount": 1,
         "weight": 9

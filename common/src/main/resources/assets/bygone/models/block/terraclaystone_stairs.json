@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "bygone:block/terraclaystone",
-    "side": "bygone:block/terraclaystone",
-    "top": "bygone:block/terraclaystone"
-  }
-}

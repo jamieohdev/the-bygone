@@ -710,5 +710,31 @@
   "item.bygone.shuffle_music_disc.desc": "Ludo Crypt - Shuffle",
 
   "itemGroup.test": "The Bygone",
-  "itemGroup.bygone": "The Bygone"
+  "itemGroup.bygone": "The Bygone",
+
+  "tag.item.bygone.ancient_logs": "Стародавні колоди",
+  "tag.item.bygone.aquifawn_food": "Корм для аквіфавнів",
+  "tag.item.bygone.bigbeak_breeding_food": "Корм для розведення великодзьобів",
+  "tag.item.bygone.bigbeak_food": "Корм для великодзьобів",
+  "tag.item.bygone.cannot_add_to_gumbo": "Предмети, які не можна додати до гамбо",
+  "tag.item.bygone.copper_blocks": "Мідні блоки та предмети",
+  "tag.item.bygone.gumbo_makes_safe": "Інгредієнти, що роблять гамбо безпечним",
+  "tag.item.bygone.ore_bearing_ground.byslate": "Прасланцева основа руд",
+  "tag.item.bygone.ore_bearing_ground.bystone": "Пракам’яна основа руд",
+  "tag.item.bygone.ore_bearing_ground.plasmic_byslate": "Основа руд із плазмового прасланцю",
+  "tag.item.bygone.ores_in_ground.byslate": "Руди в прасланці",
+  "tag.item.bygone.ores_in_ground.bystone": "Руди в пракамені",
+  "tag.item.bygone.ores_in_ground.plasmic_byslate": "Руди в плазмовому прасланці",
+  "tag.item.bygone.sabeast_afraid_player_hold": "Предмети, що відлякують саблезвірів",
+  "tag.item.bygone.sable_logs": "Сутінкові колоди",
+  "tag.item.bygone.spectral_vulnerable_to": "Предмети проти примарних істот",
+  "tag.item.bygone.verdigris_items": "Предмети з вердигрісу",
+  "tag.item.bygone.whirliweeds": "Вихрозілля",
+  "tag.item.bygone.whiskbill_food": "Корм для вусодзьобів",
+  "tag.item.c.cobblestones.amber": "Подрібнений бурштинокамінь",
+  "tag.item.c.nuggets.copper": "Шматочки міді",
+  "tag.item.c.sands.amber": "Бурштиновий пісок",
+  "tag.item.c.sandstone.amber_blocks": "Блоки бурштинового пісковику",
+  "tag.item.c.sandstone.amber_slabs": "Плити з бурштинового пісковику",
+  "tag.item.c.sandstone.amber_stairs": "Сходи з бурштинового пісковику"
 }

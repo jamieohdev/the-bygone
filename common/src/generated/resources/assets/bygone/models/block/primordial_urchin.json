@@ -1,0 +1,399 @@
+{
+  "parent": "block/block",
+  "credit": "Made with Blockbench",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#0",
+          "uv": [
+            12,
+            0,
+            8,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            4,
+            12,
+            0,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          4,
+          0,
+          4
+        ]
+      },
+      "to": [
+        12,
+        8,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#0",
+          "uv": [
+            5,
+            8,
+            6,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            6,
+            8,
+            7,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "from": [
+        3,
+        0,
+        13
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3,
+          0,
+          13
+        ]
+      },
+      "to": [
+        5,
+        8,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#0",
+          "uv": [
+            7,
+            8,
+            8,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            8,
+            8,
+            9,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          12,
+          0,
+          12
+        ]
+      },
+      "to": [
+        14,
+        8,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#0",
+          "uv": [
+            9,
+            4,
+            10,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            9,
+            8,
+            10,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          3,
+          0,
+          3
+        ]
+      },
+      "to": [
+        5,
+        8,
+        3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#0",
+          "uv": [
+            4,
+            8,
+            5,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            8,
+            4,
+            9,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "from": [
+        12,
+        0,
+        4
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          12,
+          0,
+          4
+        ]
+      },
+      "to": [
+        14,
+        8,
+        4
+      ]
+    }
+  ],
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "bygone:block/primordial_urchin",
+    "particle": "bygone:block/primordial_urchin_particles"
+  }
+}

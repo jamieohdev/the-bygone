@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "render_type": "cutout_mipped",
+  "textures": {
+    "down": "bygone:block/seaglass_blank",
+    "east": "bygone:block/seaglass_down",
+    "north": "bygone:block/seaglass_down",
+    "particle": "bygone:block/seaglass_all",
+    "south": "bygone:block/seaglass_down",
+    "up": "bygone:block/seaglass_blank",
+    "west": "bygone:block/seaglass_down"
+  }
+}

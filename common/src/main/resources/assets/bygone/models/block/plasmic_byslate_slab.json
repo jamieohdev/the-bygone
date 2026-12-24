@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "bygone:block/plasmic_byslate",
-    "side": "bygone:block/plasmic_byslate",
-    "top": "bygone:block/plasmic_byslate"
-  }
-}
