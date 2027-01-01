@@ -15,6 +15,7 @@ import com.kekecreations.jinxedlib.core.util.JinxedRegistryHelper;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
@@ -327,7 +328,7 @@ public class BGBlocks {
 
     /* ========= amber desert ========= */
     public static final Supplier<Block> AMBER_SAND = register("amber_sand", () ->
-        new Block(props(Blocks.SAND).mapColor(MapColor.RAW_IRON).strength(0.35F))
+        new ColoredFallingBlock(new ColorRGBA(0xCB8F59), props(Blocks.SAND).mapColor(MapColor.RAW_IRON).strength(0.35F))
     );
     public static final Supplier<Block> AMBER_CLUMP = register("amber_clump", () ->
         new AmberClumpBlock(props(AMBER_SAND).replaceable().noCollission().strength(0.2F).pushReaction(PushReaction.DESTROY).lightLevel(AmberClumpBlock.emission(10)))
@@ -1032,11 +1033,12 @@ public class BGBlocks {
     );
     public static final Supplier<Block> SHELLSAND = registerBlock(
             "shellsand", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.GRASS)
-                            .sound(SoundType.SAND)
-                            .instrument(NoteBlockInstrument.XYLOPHONE)
-                            .strength(0.1F))
+                    new ColoredFallingBlock(new ColorRGBA(0xDED2C4),
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.GRASS)
+                                    .sound(SoundType.SAND)
+                                    .instrument(NoteBlockInstrument.XYLOPHONE)
+                                    .strength(0.1F))
     );
     public static final Supplier<Block> SUSPICIOUS_SHELLSAND = registerBlock(
             "suspicious_shellsand", () -> new BrushableBlock(
@@ -1265,15 +1267,16 @@ public class BGBlocks {
     );
     public static final Supplier<Block> GLOW_GRAVEL = registerBlock(
             "glow_gravel", () ->
-                    new Block(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.TERRACOTTA_CYAN)
-                            .sound(SoundType.GRAVEL)
-                            .instrument(NoteBlockInstrument.XYLOPHONE)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.1F)
-                            .lightLevel((state) -> {
-                                return 4;
-                            }))
+                    new ColoredFallingBlock(new ColorRGBA(0x097C7E),
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.TERRACOTTA_CYAN)
+                                    .sound(SoundType.GRAVEL)
+                                    .instrument(NoteBlockInstrument.XYLOPHONE)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(0.1F)
+                                    .lightLevel((state) -> {
+                                        return 4;
+                                    }))
     );
     public static final Supplier<Block> VERDIGRIS_BLOCK = registerBlock(
             "verdigris_block", () ->

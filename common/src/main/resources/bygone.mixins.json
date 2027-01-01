@@ -10,6 +10,7 @@
     "DecoratedPotPatternsMixin",
     "DoorBlockMixin",
     "EmptyMapMixin",
+    "FallingBlockMixin",
     "FarmlandBlockMixin",
     "FishingHookMixin",
     "FogTypeMixin",
