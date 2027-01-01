@@ -68,7 +68,7 @@ public class AmberFeature extends Feature<BlockStateConfiguration> {
                     s = bl2 ? Mth.ceil((float) o * (1.0F - (float) Math.pow(r, 2.0) / ((float) m * 16.0F))) : o;
                     int t = this.method_13427(random, -r, m, n);
                     if (p < t) {
-                        this.placeAt(structureWorldAccess, random, blockPos, m, p, r, q, t - 1, s, bl2, j, d, bl, BGBlocks.FLOWING_AMBER.get().defaultBlockState());
+                        this.placeAt(structureWorldAccess, random, blockPos, m, p, r, q, t - 1, s, bl2, j, d, bl, BGBlocks.GLOWING_AMBER.get().defaultBlockState());
                     }
                 }
             }

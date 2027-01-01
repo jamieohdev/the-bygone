@@ -325,11 +325,80 @@ public class BGBlocks {
 
 
 
-    /* ========= amber sand ========= */
+    /* ========= amber desert ========= */
+    public static final Supplier<Block> AMBER_SAND = register("amber_sand", () ->
+        new Block(props(Blocks.SAND).mapColor(MapColor.RAW_IRON).strength(0.35F))
+    );
+    public static final Supplier<Block> AMBER_CLUMP = register("amber_clump", () ->
+        new AmberClumpBlock(props(AMBER_SAND).replaceable().noCollission().strength(0.2F).pushReaction(PushReaction.DESTROY).lightLevel(AmberClumpBlock.emission(10)))
+    );
+    public static final Supplier<Block> POINTED_AMBER = register("pointed_amber", () ->
+        new PointedAmberBlock2(props(Blocks.POINTED_DRIPSTONE).mapColor(MapColor.RAW_IRON))
+    );
+
+    /* --------- amber sandstone --------- */
+    public static final Supplier<Block> AMBER_SANDSTONE = register("amber_sandstone", () ->
+        new Block(props(Blocks.SANDSTONE).mapColor(MapColor.RAW_IRON))
+    );
+    public static final Supplier<Block> AMBER_SANDSTONE_STAIRS = register("amber_sandstone_stairs", () ->
+        new StairBlock(AMBER_SANDSTONE.get().defaultBlockState(), props(AMBER_SANDSTONE))
+    );
+    public static final Supplier<Block> AMBER_SANDSTONE_SLAB = register("amber_sandstone_slab", () ->
+        new SlabBlock(props(AMBER_SANDSTONE))
+    );
+    public static final Supplier<Block> AMBER_SANDSTONE_WALL = register("amber_sandstone_wall", () ->
+        new SlabBlock(props(AMBER_SANDSTONE).forceSolidOn())
+    );
+    public static final Supplier<Block> CHISELED_AMBER_SANDSTONE = register("chiseled_amber_sandstone", () ->
+        new Block(props(AMBER_SANDSTONE))
+    );
+
+    /* --------- cut amber sandstone --------- */
+    public static final Supplier<Block> CUT_AMBER_SANDSTONE = register("cut_amber_sandstone", () ->
+        new Block(props(AMBER_SANDSTONE))
+    );
+    public static final Supplier<Block> CUT_AMBER_SANDSTONE_SLAB = register("cut_amber_sandstone_slab", () ->
+        new SlabBlock(props(CUT_AMBER_SANDSTONE))
+    );
+
+    /* --------- smooth amber sandstone --------- */
+    public static final Supplier<Block> SMOOTH_AMBER_SANDSTONE = register("smooth_amber_sandstone", () ->
+        new Block(props(AMBER_SANDSTONE))
+    );
+    public static final Supplier<Block> SMOOTH_AMBER_SANDSTONE_STAIRS = register("smooth_amber_sandstone_stairs", () ->
+        new StairBlock(SMOOTH_AMBER_SANDSTONE.get().defaultBlockState(), props(SMOOTH_AMBER_SANDSTONE))
+    );
+    public static final Supplier<Block> SMOOTH_AMBER_SANDSTONE_SLAB = register("smooth_amber_sandstone_slab", () ->
+        new SlabBlock(props(SMOOTH_AMBER_SANDSTONE))
+    );
+
+    /* --------- amber --------- */
+    public static final Supplier<Block> AMBER = register("amber", () ->
+        new HalfTransparentBlock(props(Blocks.GLOWSTONE).mapColor(MapColor.COLOR_ORANGE).strength(1.0F).isValidSpawn(NEVER_SPAWN).lightLevel(constant(4)))
+    );
+    public static final Supplier<Block> COBBLED_AMBER = register("cobbled_amber", () ->
+        new Block(props(AMBER).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F).lightLevel(constant(2)))
+    );
+    public static final Supplier<Block> AMBER_BRICKS = register("amber_bricks", () ->
+        new Block(props(COBBLED_AMBER))
+    );
+    public static final Supplier<Block> GLOWING_AMBER = register("glowing_amber", () ->
+        new Block(props(COBBLED_AMBER).lightLevel(constant(15)))
+    );
+
+    /* --------- amberstone --------- */
+    public static final Supplier<Block> AMBERSTONE = register("amberstone", () ->
+        new Block(props(COBBLED_AMBER).strength(1.5F, 3F).lightLevel(constant(3)))
+    );
+    public static final Supplier<Block> COBBLED_AMBERSTONE = register("cobbled_amberstone", () ->
+        new Block(props(AMBERSTONE).lightLevel(constant(2)))
+    );
+
 
 
 
     /* ========= shellsand ========= */
+    // creosote goes here or in a like. primordial shores category
 
 
 
@@ -1562,176 +1631,6 @@ public class BGBlocks {
                     .pushReaction(PushReaction.DESTROY))
     );
     // Start of Amber Desert blocksets!
-    public static final Supplier<Block> AMBER_SAND = registerBlock(
-            "amber_sand", () ->
-                    new Block(BlockBehaviour.Properties.of().mapColor(MapColor.RAW_IRON).strength(0.35F)
-                            .sound(SoundType.GRAVEL))
-    );
-    public static final Supplier<Block> AMBER_SANDSTONE = registerBlock(
-            "amber_sandstone", () ->
-                    new Block(BlockBehaviour.Properties.of().mapColor(MapColor.RAW_IRON).strength(0.99F)
-                            .sound(SoundType.STONE).requiresCorrectToolForDrops())
-    );
-    public static final Supplier<Block> CHISELED_AMBER_SANDSTONE = registerBlock(
-            "chiseled_amber_sandstone", () ->
-                    new Block(BlockBehaviour.Properties.of().mapColor(MapColor.RAW_IRON).strength(0.99F)
-                            .sound(SoundType.STONE))
-    );
-    public static final Supplier<Block> SMOOTH_AMBER_SANDSTONE = registerBlock(
-            "smooth_amber_sandstone", () ->
-                    new Block(BlockBehaviour.Properties.of().mapColor(MapColor.RAW_IRON).strength(0.99F)
-                            .sound(SoundType.STONE))
-    );
-    public static final Supplier<Block> SMOOTH_AMBER_SANDSTONE_STAIRS = registerBlock(
-            "smooth_amber_sandstone_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.SMOOTH_AMBER_SANDSTONE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> SMOOTH_AMBER_SANDSTONE_SLAB = registerBlock(
-            "smooth_amber_sandstone_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.SMOOTH_AMBER_SANDSTONE.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> CUT_AMBER_SANDSTONE = registerBlock(
-            "cut_amber_sandstone", () ->
-                    new Block(BlockBehaviour.Properties.of().mapColor(MapColor.RAW_IRON).strength(0.99F)
-                            .sound(SoundType.STONE))
-    );
-    public static final Supplier<Block> CUT_AMBER_SANDSTONE_SLAB = registerBlock(
-            "cut_amber_sandstone_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.CUT_AMBER_SANDSTONE.get())
-                            .strength(2.0f))
-    );
-    public static final Supplier<Block> AMBER_SANDSTONE_STAIRS = registerBlock(
-            "amber_sandstone_stairs", () ->
-                    new StairBlock(
-                            BGBlocks.AMBER_SANDSTONE.get().defaultBlockState(),
-                            BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).strength(2.0f)
-                    )
-    );
-    public static final Supplier<Block> AMBER_SANDSTONE_SLAB = registerBlock(
-            "amber_sandstone_slab", () ->
-                    new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.AMBER_SANDSTONE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> AMBER_SANDSTONE_WALL = registerBlock(
-            "amber_sandstone_wall", () ->
-                    new WallBlock(BlockBehaviour.Properties.ofFullCopy(BGBlocks.AMBER_SANDSTONE.get()).strength(2.0f))
-    );
-    public static final Supplier<Block> AMBER_CLUMP = registerBlock(
-            "amber_clump", () ->
-                    new AmberClumpBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.PLANT)
-                            .replaceable()
-                            .noCollission()
-                            .randomTicks()
-                            .strength(0.2F)
-                            .sound(SoundType.VINE)
-                            .ignitedByLava()
-                            .pushReaction(PushReaction.DESTROY)
-                            .lightLevel((state) -> 10))
-    );
-    public static final Supplier<Block> AMBER = registerBlock(
-            "amber", () ->
-                    new HalfTransparentBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.SAND)
-                            .strength(1.0F)
-                            .sound(SoundType.GLASS)
-                            .noOcclusion()
-                            .isValidSpawn(NEVER_SPAWN)
-                            .isRedstoneConductor(NEVER)
-                            .isSuffocating(NEVER)
-                            .isViewBlocking(NEVER)
-                            .lightLevel((state) -> 4))
-    );
-    public static final Supplier<Block> AMBER_BRICKS = registerBlock(
-            "amber_bricks", () -> new Block(
-                    BlockBehaviour.Properties.of()
-                            .sound(SoundType.GLASS)
-                            .mapColor(MapColor.COLOR_ORANGE)
-                            .forceSolidOn()
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(
-                                    1.5F,
-                                    6.0F
-                            )
-                            .lightLevel((state) -> 4))
-    );
-    public static final Supplier<Block> FLOWING_AMBER = registerBlock(
-            "glowing_amber", () -> new Block(
-                    BlockBehaviour.Properties.of()
-                            .sound(SoundType.GLASS)
-                            .mapColor(MapColor.COLOR_ORANGE)
-                            .forceSolidOn()
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(
-                                    1.5F,
-                                    6.0F
-                            )
-                            .lightLevel((state) -> 15))
-    );
-    public static final Supplier<Block> COBBLED_AMBER = registerBlock(
-            "cobbled_amber", () -> new Block(
-                    BlockBehaviour.Properties.of()
-                            .sound(SoundType.GLASS)
-                            .mapColor(MapColor.COLOR_ORANGE)
-                            .forceSolidOn()
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(
-                                    1.5F,
-                                    6.0F
-                            )
-                            .lightLevel((state) -> 2))
-    );
-    public static final Supplier<Block> AMBERSTONE = registerBlock(
-            "amberstone", () -> new Block(
-                    BlockBehaviour.Properties.of()
-                            .sound(SoundType.GLASS)
-                            .mapColor(MapColor.COLOR_ORANGE)
-                            .forceSolidOn()
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(
-                                    1.5F,
-                                    4.0F
-                            )
-                            .lightLevel((state) -> {
-                                return 3;
-                            }))
-    );
-    public static final Supplier<Block> COBBLED_AMBERSTONE = registerBlock(
-            "cobbled_amberstone", () -> new Block(
-                    BlockBehaviour.Properties.of()
-                            .sound(SoundType.GLASS)
-                            .mapColor(MapColor.COLOR_ORANGE)
-                            .forceSolidOn()
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .requiresCorrectToolForDrops()
-                            .strength(
-                                    1.5F,
-                                    3.0F
-                            )
-                            .lightLevel((state) -> 2))
-    );
-    public static final Supplier<Block> POINTED_AMBER = registerBlock(
-            "pointed_amber",
-            () -> new PointedAmberBlock2(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_BROWN)
-                    .forceSolidOn()
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .noOcclusion()
-                    .sound(SoundType.POINTED_DRIPSTONE)
-                    .randomTicks()
-                    .strength(1.5F, 3.0F)
-                    .dynamicShape()
-                    .offsetType(BlockBehaviour.OffsetType.XZ)
-                    .pushReaction(PushReaction.DESTROY)
-                    .isRedstoneConductor(NEVER))
-    );
     public static final Supplier<Block> CREOSOTE = registerBlock(
             "creosote", () -> new CreosoteBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)

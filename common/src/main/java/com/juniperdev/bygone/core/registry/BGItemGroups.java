@@ -331,7 +331,7 @@ public class BGItemGroups {
                         output.accept(BGBlocks.AMBER_CLUMP.get());
 
                         output.accept(BGBlocks.AMBER_BRICKS.get());
-                        output.accept(BGBlocks.FLOWING_AMBER.get());
+                        output.accept(BGBlocks.GLOWING_AMBER.get());
                         output.accept(BGBlocks.COBBLED_AMBER.get());
 
                         output.accept(BGBlocks.AMBERSTONE.get());
